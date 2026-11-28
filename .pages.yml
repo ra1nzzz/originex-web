@@ -317,9 +317,21 @@ content:
         label: 在线演示链接
         type: string
       - name: maintainer
-        label: 项目发起人 / 维护者
+        label: 项目发起人 / 维护团队
         type: string
         default: 启元社区
+      - name: leadName
+        label: 项目负责人姓名
+        type: string
+      - name: leadHandle
+        label: 负责人社交账号 (如 @yitaoreal)
+        type: string
+      - name: leadUrl
+        label: 负责人社交主页链接 (如 X/GitHub)
+        type: string
+      - name: leadBio
+        label: 负责人介绍
+        type: text
       - name: tags
         label: 技术 / 领域标签
         type: string

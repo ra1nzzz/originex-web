@@ -58,6 +58,24 @@ const { Content } = await render(entry);
           <dl>
             <div><dt>当前状态</dt><dd>{p.statusLabel}</dd></div>
             <div><dt>维护团队</dt><dd>{p.maintainer}</dd></div>
+            {p.leadName && (
+              <div>
+                <dt>项目负责人</dt>
+                <dd>
+                  {p.leadName}
+                  {p.leadHandle && (
+                    <>
+                      （{p.leadUrl ? (
+                        <a href={p.leadUrl} target="_blank" rel="noopener" style="color:var(--brand-strong);font-weight:600;text-decoration:underline">{p.leadHandle}</a>
+                      ) : p.leadHandle}）
+                    </>
+                  )}
+                </dd>
+              </div>
+            )}
+            {p.leadBio && (
+              <div><dt>负责人介绍</dt><dd>{p.leadBio}</dd></div>
+            )}
           </dl>
           {p.repoUrl && (
             <a class="btn btn-primary" href={p.repoUrl} target="_blank" rel="noopener" style="margin-top:14px">

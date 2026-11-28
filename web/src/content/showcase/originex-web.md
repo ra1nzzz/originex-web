@@ -7,6 +7,10 @@ statusLabel: 共建中
 repoUrl: https://github.com/ra1nzzz/originex-web
 demoUrl: https://originex.cn
 maintainer: 启元社区开源小组
+leadName: 弈韬
+leadHandle: "@yitaoreal"
+leadUrl: https://x.com/yitaoreal
+leadBio: Base in 深圳，深耕电商领域的AI Builder，INTP。期待更多思维的碰撞。
 tags:
   - Astro 5
   - PocketBase
