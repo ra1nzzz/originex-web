@@ -164,3 +164,33 @@ content:
         label: 相关场景 slug
         type: string
         list: true
+
+  - name: stories
+    label: 成员故事 (Stories)
+    type: collection
+    path: web/src/content/stories
+    view:
+      fields: [name, role, order]
+    fields:
+      - name: name
+        label: 成员称呼
+        type: string
+        required: true
+      - name: role
+        label: 身份 / 访谈标签
+        type: string
+        default: 共创访谈
+        required: true
+      - name: quote
+        label: 成员语录
+        type: text
+        required: true
+      - name: avatar
+        label: 头像文件名 (位于 /assets/)
+        type: string
+        default: fusion-avatar-1.svg
+        required: true
+      - name: order
+        label: 排序权重
+        type: number
+        default: 1

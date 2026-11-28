@@ -51,4 +51,15 @@ const events = defineCollection({
   }),
 });
 
-export const collections = { directions, events };
+const stories = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/stories' }),
+  schema: z.object({
+    name: z.string(),
+    role: z.string().default('共创访谈'),
+    quote: z.string(),
+    avatar: z.string().default('fusion-avatar-1.svg'),
+    order: z.number().default(0),
+  }),
+});
+
+export const collections = { directions, events, stories };
