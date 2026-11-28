@@ -36,7 +36,7 @@ const roles = ['真正的创造者', '开源共建者', '产品实践者', 'AI �
   </section>
 
   <section id="values" class="values container" aria-labelledby="values-title">
-    <div class="section-label"><h2 id="values-title">我们的核心价值观</h2><span></span></div>
+    <div class="section-label"><h2 id="values-title">我们的核心价值观</h2><span></span><a class="text-link" href="/about/" style="white-space:nowrap">了解社区理念 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a></div>
     <div class="values-grid">
       <article class="value">
         <div class="value-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#box"></use></svg></div>
@@ -115,7 +115,7 @@ const roles = ['真正的创造者', '开源共建者', '产品实践者', 'AI �
     <div class="container">
       <div class="section-heading">
         <div><h2>成员故事 <span class="heading-line"></span></h2><p>社区真正的主角，是每一个愿意实践、分享、共同成长的人。</p></div>
-        <a class="text-link" href="/join/">了解如何加入 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
+        <a class="text-link" href="/stories/">查看全部故事 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
       </div>
       <div class="stories-grid">
         {stories.map(({ data }) => (
@@ -124,7 +124,8 @@ const roles = ['真正的创造者', '开源共建者', '产品实践者', 'AI �
             <div class="story-content">
               <span class="quote-symbol" aria-hidden="true">“</span>
               <blockquote>{data.quote}</blockquote>
-              <div class="story-name">{data.name} <span>/ {data.role}</span></div>
+              <div class="story-name" id={`st-title-${data.slug}`}>{data.name} <span>/ {data.role}</span></div>
+              <a class="story-more" href={`/stories/${data.slug}/`} aria-describedby={`st-title-${data.slug}`}>查看全文 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
             </div>
           </article>
         ))}
@@ -152,6 +153,8 @@ const roles = ['真正的创造者', '开源共建者', '产品实践者', 'AI �
 
 <style>
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .story-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:8px;font-size:13px;font-weight:700;color:var(--brand-strong,#0856cc)}
+  .story-more:hover{text-decoration:underline}
   .rot-wrap{display:inline-grid;vertical-align:baseline}
   .rot-wrap strong{grid-area:1/1;color:var(--brand,#0967ee);opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
   .rot-wrap strong.is-active{opacity:1;transform:translateY(0)}

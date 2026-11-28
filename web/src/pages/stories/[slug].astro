@@ -1,0 +1,133 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const stories = (await getCollection('stories')).sort((a, b) => a.data.order - b.data.order);
+  return stories.map((entry, idx) => ({
+    params: { slug: entry.data.slug },
+    props: {
+      entry,
+      prev: idx > 0 ? stories[idx - 1].data : null,
+      next: idx < stories.length - 1 ? stories[idx + 1].data : null,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const st = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={`${st.name} · 成员故事 · 启元 ORIGINEX`} description={st.quote} hasInnerCss={true}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span class="sep" aria-hidden="true">/</span>
+        <a href="/stories/">成员故事</a><span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">{st.name}</span>
+      </nav>
+      <h1>{st.name}</h1>
+      <p class="lead">“{st.quote}”</p>
+      <div class="page-meta">
+        <span class="meta-chip">{st.role}</span>
+        {st.date && <span class="meta-chip">{st.date}</span>}
+      </div>
+    </div>
+  </section>
+
+  <div class="container inner-main">
+    <div class="detail-layout">
+      <div>
+        {st.cover && (
+          <div class="story-cover-wrap">
+            <img src={`/assets/${st.cover}`} alt="" />
+          </div>
+        )}
+
+        <article class="block story-prose">
+          <Content />
+        </article>
+
+        <nav class="detail-nav" aria-label="故事翻页">
+          {prev ? <a href={`/stories/${prev.slug}/`}>← 上一篇：{prev.name}</a> : <span></span>}
+          {next ? <a href={`/stories/${next.slug}/`}>下一篇：{next.name} →</a> : <span></span>}
+        </nav>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+            <img src={`/assets/${st.avatar}`} alt="" style="width:56px;height:56px;border-radius:50%;flex-shrink:0" />
+            <div>
+              <strong style="display:block;font-size:16px">{st.name}</strong>
+              <span style="font-size:13px;color:var(--text-secondary)">{st.role}</span>
+            </div>
+          </div>
+          <p>如果你也在启元社区参与了共创、活动或实验，欢迎把你的实践与思考留下来。</p>
+          <a class="btn btn-primary" href="/join/">加入共创 / 分享故事 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .story-cover-wrap{
+    margin-bottom:28px;
+    border-radius:var(--radius-card,14px);
+    overflow:hidden;
+    border:1px solid var(--line,#d8e5f5);
+    background:var(--surface,#f6f9fe);
+  }
+  .story-cover-wrap img{
+    width:100%;
+    max-height:360px;
+    object-fit:cover;
+    display:block;
+  }
+  .story-prose :global(h2){
+    font-size:22px;
+    line-height:1.4;
+    margin:28px 0 12px;
+    color:var(--ink,#0a2b5e);
+  }
+  .story-prose :global(h2:first-child){margin-top:0}
+  .story-prose :global(h3){
+    font-size:18px;
+    margin:22px 0 10px;
+    color:var(--ink,#0a2b5e);
+  }
+  .story-prose :global(p){
+    font-size:16px;
+    line-height:1.85;
+    color:var(--text-secondary,#486482);
+    margin:0 0 14px;
+  }
+  .story-prose :global(ul),
+  .story-prose :global(ol){
+    margin:0 0 16px;
+    padding-left:22px;
+    color:var(--text-secondary,#486482);
+    line-height:1.8;
+  }
+  .story-prose :global(li){margin-bottom:6px}
+  .story-prose :global(blockquote){
+    margin:18px 0;
+    padding:14px 18px;
+    border-left:4px solid var(--brand,#0967ee);
+    background:var(--surface,#f6f9fe);
+    border-radius:0 10px 10px 0;
+    color:var(--ink,#0a2b5e);
+    font-size:15.5px;
+    line-height:1.75;
+  }
+  .story-prose :global(img){
+    max-width:100%;
+    height:auto;
+    border-radius:12px;
+    border:1px solid var(--line,#d8e5f5);
+    margin:16px 0;
+    display:block;
+  }
+</style>

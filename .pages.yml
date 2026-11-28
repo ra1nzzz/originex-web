@@ -86,6 +86,9 @@ content:
         label: 相关方向 slug
         type: string
         list: true
+      - name: body
+        label: 补充详情正文 (支持 Markdown 图文排版)
+        type: rich-text
 
   - name: events
     label: 活动场景 (Events)
@@ -164,14 +167,21 @@ content:
         label: 相关场景 slug
         type: string
         list: true
+      - name: body
+        label: 补充详情正文 (支持 Markdown 图文排版)
+        type: rich-text
 
   - name: stories
     label: 成员故事 (Stories)
     type: collection
     path: web/src/content/stories
     view:
-      fields: [name, role, order]
+      fields: [name, role, date, order]
     fields:
+      - name: slug
+        label: URL 标识 (slug)
+        type: string
+        required: true
       - name: name
         label: 成员称呼
         type: string
@@ -182,7 +192,7 @@ content:
         default: 共创访谈
         required: true
       - name: quote
-        label: 成员语录
+        label: 首页金句摘要
         type: text
         required: true
       - name: avatar
@@ -190,7 +200,16 @@ content:
         type: string
         default: fusion-avatar-1.svg
         required: true
+      - name: cover
+        label: 正文头图文件名 (可选，位于 /assets/)
+        type: string
+      - name: date
+        label: 发布月份 (如 2026-11)
+        type: string
       - name: order
         label: 排序权重
         type: number
         default: 1
+      - name: body
+        label: 访谈正文 (支持 Markdown 图文排版)
+        type: rich-text

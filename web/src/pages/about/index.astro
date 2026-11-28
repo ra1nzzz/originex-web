@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="社区理念 · 启元 ORIGINEX" description="启元 ORIGINEX 的核心价值观（开源、自由、利他）、共创宣言与社区共建机制。" hasInnerCss={true}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">社区理念</span>
+      </nav>
+      <h1>开源以致远，启元聚同心</h1>
+      <p class="lead">启元 ORIGINEX 面向 AI 时代的创作者与共建者。我们连接人、激发创造，让更多人从 AI 的使用者，成为真正的创造者。</p>
+      <div class="page-meta">
+        <span class="meta-chip" lang="en">OPEN · FREE · GIVE</span>
+        <span class="meta-chip">事中见人 · 实干为基</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container inner-main">
+    <div class="detail-layout">
+      <div>
+        <section class="block prose">
+          <h2>核心价值观：开源 · 自由 · 利他</h2>
+          <p><strong>开源 OPEN：</strong>不止开源最终代码，更鼓励开源踩坑笔记、Prompt 工程思路与失败实验的复盘结论。让每一次探索都成为社区可复用的公共资产。</p>
+          <p><strong>自由 FREE：</strong>不设身份、学历或职级门槛，不定义标准答案。无论你是程序员、设计师、产品经理还是内容创作者，都可以平等组队、自由表达与试错。</p>
+          <p><strong>利他 GIVE：</strong>愿意花 15 分钟帮新人跑通环境、认真 Review 一份 PR、把分享变成别人能直接带走的工具与方法，让彼此因为社区而变得更好。</p>
+        </section>
+
+        <section class="block prose">
+          <h2>共创宣言与协作节奏</h2>
+          <p><strong>先完成，再完美；事中见人，实干为基。</strong> 不是变优秀才去做事，是主动做事，才会倒逼自己成长。</p>
+          <ul class="task-list">
+            <li><strong>7 天轻量闭环：</strong>单次认领的小任务控制在 1 周内可交付，大目标拆成明确里程碑。</li>
+            <li><strong>双轨协作流：</strong>技术与文档向通过 GitHub PR 协作沉淀；创意与活动运营向通过社群同步并归档至官网。</li>
+            <li><strong>透明与署名：</strong>每一份真实交付都会留下清晰的贡献署名，所有开源产出遵循清晰的开源与知识共享协议。</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>从一件小事开始</h2>
+          <p>了解完社区理念后，可以去看看正在推进的共创方向与活动场景，或直接提交你的参与意向。</p>
+          <a class="btn btn-primary" href="/projects/">浏览共创方向 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
+          <a class="btn btn-outline" href="/join/" style="margin-top:10px">提交参与意向</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

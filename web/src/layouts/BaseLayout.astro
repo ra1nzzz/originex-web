@@ -73,10 +73,10 @@ const isActive = (prefix: string) =>
         <span><strong>启元 ORIGINEX</strong><small>开源以致远，启元聚同心</small></span>
       </a>
       <nav class="desktop-nav" aria-label="主导航">
-        <a href={`${homePrefix}#values`}>理念</a>
+        <a href="/about/" aria-current={isActive('/about') ? 'page' : undefined}>理念</a>
         <a href="/projects/" aria-current={isActive('/projects') ? 'page' : undefined}>项目</a>
         <a href="/events/" aria-current={isActive('/events') ? 'page' : undefined}>活动</a>
-        <a href={`${homePrefix}#stories`}>故事</a>
+        <a href="/stories/" aria-current={isActive('/stories') ? 'page' : undefined}>故事</a>
         <a href="/join/" aria-current={isActive('/join') ? 'page' : undefined}>加入</a>
       </nav>
       <div class="header-right">
@@ -89,10 +89,10 @@ const isActive = (prefix: string) =>
       </div>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="移动导航" hidden>
-      <a href={`${homePrefix}#values`}>理念</a>
+      <a href="/about/" aria-current={isActive('/about') ? 'page' : undefined}>理念</a>
       <a href="/projects/" aria-current={isActive('/projects') ? 'page' : undefined}>项目</a>
       <a href="/events/" aria-current={isActive('/events') ? 'page' : undefined}>活动</a>
-      <a href={`${homePrefix}#stories`}>故事</a>
+      <a href="/stories/" aria-current={isActive('/stories') ? 'page' : undefined}>故事</a>
       <a href="/join/" aria-current={isActive('/join') ? 'page' : undefined}>加入</a>
       <a href="/privacy/" aria-current={isActive('/privacy') ? 'page' : undefined}>隐私政策</a>
     </nav>
@@ -109,10 +109,10 @@ const isActive = (prefix: string) =>
         <span><strong>启元 ORIGINEX</strong><small>开源以致远，启元聚同心</small></span>
       </a>
       <nav aria-label="页脚导航">
-        <a href={`${homePrefix}#values`}>理念</a>
+        <a href="/about/">理念</a>
         <a href="/projects/">项目</a>
         <a href="/events/">活动</a>
-        <a href={`${homePrefix}#stories`}>故事</a>
+        <a href="/stories/">故事</a>
         <a href="/join/">加入</a>
         <a href="/privacy/">隐私政策</a>
       </nav>

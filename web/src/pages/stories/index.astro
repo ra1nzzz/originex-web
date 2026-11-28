@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const stories = (await getCollection('stories')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="成员故事 · 启元 ORIGINEX" description="启元 ORIGINEX 成员故事与共创访谈记录。" hasInnerCss={true}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">成员故事</span>
+      </nav>
+      <h1>成员故事与共创访谈</h1>
+      <p class="lead">社区真正的主角，是每一个愿意实践、分享、共同成长的人。</p>
+      <div class="page-meta">
+        <span class="meta-chip" lang="en">STORIES · {stories.length}</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container inner-main">
+    <div class="list-grid cols-3">
+      {stories.map(({ data }) => (
+        <article class="event-list-card">
+          {data.cover && (
+            <div class="cover">
+              <img loading="lazy" src={`/assets/${data.cover}`} alt="">
+            </div>
+          )}
+          <div class="body">
+            <div class="event-meta">
+              <span>{data.role}</span>
+              {data.date && <span>{data.date}</span>}
+            </div>
+            <h2 id={`st-list-${data.slug}`}>{data.name}</h2>
+            <p>{data.quote}</p>
+            <div class="dir-card-foot">
+              <a class="dir-go" href={`/stories/${data.slug}/`} aria-describedby={`st-list-${data.slug}`}>
+                查看全文 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
