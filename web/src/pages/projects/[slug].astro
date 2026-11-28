@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import IntentEditor from '../../components/IntentEditor.astro';
+
+export async function getStaticPaths() {
+  const directions = (await getCollection('directions')).sort((a, b) => a.data.order - b.data.order);
+  return directions.map((entry, idx) => ({
+    params: { slug: entry.data.slug },
+    props: {
+      entry,
+      allDirections: directions,
+      prev: idx > 0 ? directions[idx - 1].data : null,
+      next: idx < directions.length - 1 ? directions[idx + 1].data : null,
+    },
+  }));
+}
+
+const { entry, allDirections, prev, next } = Astro.props;
+const d = entry.data;
+const relatedItems = allDirections.filter((x) => d.related.includes(x.data.slug));
+---
+
+<BaseLayout title={`${d.title} · 项目 · 启元 ORIGINEX`} description={d.lead} hasInnerCss={true}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span class="sep" aria-hidden="true">/</span>
+        <a href="/projects/">项目</a><span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">{d.title}</span>
+      </nav>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.lead}</p>
+      <div class="page-meta">
+        <span class="meta-chip" lang="en">{d.en}</span>
+        <span class="meta-chip">{d.statusLabel}</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container inner-main">
+    <div class="detail-layout">
+      <div>
+        <section class="block prose">
+          <h2>这个方向做什么</h2>
+          {d.intro.map((p) => <p>{p}</p>)}
+        </section>
+
+        <section class="block">
+          <h2>可认领的小任务</h2>
+          <ul class="task-list">
+            {d.tasks.map((t) => <li>{t}</li>)}
+          </ul>
+        </section>
+
+        <section class="block">
+          <h2>参与路径</h2>
+          <ol class="step-list">
+            {d.steps.map((s) => (
+              <li><h3>{s.title}</h3><p>{s.body}</p></li>
+            ))}
+          </ol>
+        </section>
+
+        {relatedItems.length > 0 && (
+          <section class="block">
+            <h2>相关方向</h2>
+            <div class="related-grid">
+              {relatedItems.map(({ data }) => (
+                <a class="related-card" href={`/projects/${data.slug}/`}>
+                  <div><strong>{data.title}</strong><small>{data.summary}</small></div>
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <nav class="detail-nav" aria-label="方向翻页">
+          {prev ? <a href={`/projects/${prev.slug}/`}>← 上一个：{prev.title}</a> : <span></span>}
+          {next ? <a href={`/projects/${next.slug}/`}>下一个：{next.title} →</a> : <span></span>}
+        </nav>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>方向概览</h2>
+          <dl>
+            <div><dt>类型</dt><dd>{d.statusLabel}</dd></div>
+            <div><dt>适合人群</dt><dd>{d.audience.join(' · ')}</dd></div>
+          </dl>
+        </div>
+        <div class="side-card">
+          <h2>提交参与意向</h2>
+          <IntentEditor defaultText={d.intent} targetSlug={d.slug} targetTitle={d.title} compact={true} />
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

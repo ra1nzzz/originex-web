@@ -1,0 +1,171 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroOrbit from '../components/HeroOrbit.astro';
+import FourPillars from '../components/FourPillars.astro';
+import GeekTerminal from '../components/GeekTerminal.astro';
+
+const directions = (await getCollection('directions')).sort((a, b) => a.data.order - b.data.order);
+const events = (await getCollection('events')).sort((a, b) => a.data.order - b.data.order);
+const roles = ['真正的创造者', '开源共建者', '产品实践者', 'AI 实验者'];
+---
+
+<BaseLayout title="启元 ORIGINEX · 开放的 AI 创作者社区" isHome={true} isLocked={false}>
+  <section class="hero container" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <h1 id="hero-heading">一个属于<br>AI 时代创作者的<br><em>开放社区</em></h1>
+      <p class="hero-rotator">
+        启元 ORIGINEX 面向 AI 时代的创作者与共建者。我们连接人、激发创造，让更多人从 AI 的使用者，成为
+        <span class="sr-only">真正的创造者。</span>
+        <span class="rot-wrap" aria-hidden="true" data-rotator>
+          {roles.map((r, i) => <strong class={i === 0 ? 'is-active' : ''}>{r}</strong>)}
+        </span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/projects/" onmouseenter="window.originexHeroPulse?.('EXPLORE_PROJECTS')">探索项目 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
+        <a class="btn btn-outline" href="/join/" onmouseenter="window.originexHeroPulse?.('JOIN_COBUILD')">成为共建者 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
+      </div>
+      <div class="hero-micro">
+        <span lang="en">OPEN TO IDEAS. BUILT BY PEOPLE.</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://originex.cn" lang="en">ORIGINEX.CN</a>
+      </div>
+    </div>
+    <HeroOrbit />
+  </section>
+
+  <section id="values" class="values container" aria-labelledby="values-title">
+    <div class="section-label"><h2 id="values-title">我们的核心价值观</h2><span></span></div>
+    <div class="values-grid">
+      <article class="value">
+        <div class="value-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#box"></use></svg></div>
+        <div class="value-body"><h3>开源 <span lang="en">OPEN</span></h3><p>知识、经验与成果尽可能开放，让价值可以被更多人复用。</p></div>
+      </article>
+      <article class="value">
+        <div class="value-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#infinity"></use></svg></div>
+        <div class="value-body"><h3>自由 <span lang="en">FREE</span></h3><p>不设身份门槛，不定义标准答案，鼓励自由表达、探索与创造。</p></div>
+      </article>
+      <article class="value">
+        <div class="value-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#heart-handshake"></use></svg></div>
+        <div class="value-body"><h3>利他 <span lang="en">GIVE</span></h3><p>愿意分享时间、能力与资源，让彼此因为社区而变得更好。</p></div>
+      </article>
+    </div>
+  </section>
+
+  <FourPillars />
+
+  <section class="section section-projects" id="projects">
+    <div class="container">
+      <div class="section-heading">
+        <div><h2>项目共创 <span class="heading-line"></span></h2><p>以真实项目为载体，汇聚创意、能力与资源，一起从想法走向落地。</p></div>
+        <a class="text-link" href="/projects/">查看全部方向 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
+      </div>
+      <div class="project-grid">
+        {directions.map(({ data }) => (
+          <article class="project-card" data-status={data.status}>
+            <div class="project-card-top">
+              <span class="project-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href={`#${data.icon}`}></use></svg></span>
+              <span class={data.status === 'idea' ? 'status idea' : 'status'}>{data.statusLabel}</span>
+            </div>
+            <h3><a href={`/projects/${data.slug}/`}>{data.title}</a></h3>
+            <p>{data.summary}</p>
+            <div class="project-foot">
+              <span lang="en">{data.en}</span>
+              <a class="project-open" href={`/projects/${data.slug}/`} tabindex="-1" aria-hidden="true">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg>
+              </a>
+            </div>
+            <span class={`project-graphic ${data.graphic}`} aria-hidden="true"></span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-events" id="events">
+    <div class="container">
+      <div class="section-heading">
+        <div><h2>活动回顾 <span class="heading-line"></span></h2><p>在交流、共创与实践中激发灵感，让每次相遇都留下值得分享的成果。</p></div>
+        <a class="text-link" href="/events/">查看全部场景 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
+      </div>
+      <div class="events-grid">
+        {events.map(({ data }) => (
+          <article class="event-card">
+            <div class="event-cover">
+              <img loading="lazy" src={`/assets/${data.image}`} alt={data.alt}>
+              <span class="cover-tag" lang="en">{data.en}</span>
+            </div>
+            <div class="event-info">
+              <div class="event-meta">
+                <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href={`#${data.icon}`}></use></svg> {data.type}</span>
+                <span>活动场景</span>
+              </div>
+              <h3 id={`ev-title-${data.slug}`}>{data.title}</h3>
+              <p>{data.summary}</p>
+              <a class="event-action" href={`/events/${data.slug}/`} aria-describedby={`ev-title-${data.slug}`}>查看场景说明 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-stories" id="stories">
+    <div class="container">
+      <div class="section-heading">
+        <div><h2>成员故事 <span class="heading-line"></span></h2><p>社区真正的主角，是每一个愿意实践、分享、共同成长的人。</p></div>
+        <a class="text-link" href="/join/">了解如何加入 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
+      </div>
+      <div class="stories-grid">
+        <article class="story-card"><img class="story-avatar" loading="lazy" src="/assets/fusion-avatar-1.svg" alt=""><div class="story-content"><span class="quote-symbol" aria-hidden="true">“</span><blockquote>从一个人尝试 AI 工具，到和伙伴一起做出作品，我更相信行动的力量。</blockquote><div class="story-name">一位共建者 <span>/ 共创访谈</span></div></div></article>
+        <article class="story-card"><img class="story-avatar" loading="lazy" src="/assets/fusion-avatar-2.svg" alt=""><div class="story-content"><span class="quote-symbol" aria-hidden="true">“</span><blockquote>在这里，想法有人回应，问题有人一起解决。真诚协作比完美表达更重要。</blockquote><div class="story-name">一位开发者 <span>/ 共创访谈</span></div></div></article>
+        <article class="story-card"><img class="story-avatar" loading="lazy" src="/assets/fusion-avatar-3.svg" alt=""><div class="story-content"><span class="quote-symbol" aria-hidden="true">“</span><blockquote>真正有价值的社区，让每一次参与都留下可以分享、复用和继续生长的成果。</blockquote><div class="story-name">一位创作者 <span>/ 共创访谈</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <GeekTerminal />
+
+  <section class="manifesto container" aria-label="启元共创宣言">
+    <div><p>先完成，再完美。<br><strong>事中见人，实干为基。</strong></p></div>
+    <span>不是变优秀才去做事，<br>是主动做事，才会倒逼自己成长。</span>
+  </section>
+
+  <section class="join" id="join">
+    <div class="container join-content">
+      <h2>让有想法的人彼此遇见，<br>让好的想法真正做出来。</h2>
+      <p>自由、开放、开源、共创、自生长。从认领一件小事开始。</p>
+      <a class="btn btn-primary" href="/join/">加入社区共创 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
+      <span class="join-orbit" aria-hidden="true"></span>
+      <span class="join-ball" aria-hidden="true"></span>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .rot-wrap{display:inline-grid;vertical-align:baseline}
+  .rot-wrap strong{grid-area:1/1;color:var(--brand,#0967ee);opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
+  .rot-wrap strong.is-active{opacity:1;transform:translateY(0)}
+  @media (prefers-reduced-motion:reduce){.rot-wrap strong{transition:none}}
+</style>
+
+<script is:inline>
+  (() => {
+    const wrap = document.querySelector('[data-rotator]');
+    const heroRoot = document.querySelector('[data-hero-motion]');
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!wrap || rm.matches) return;
+
+    const items = Array.from(wrap.querySelectorAll('strong'));
+    if (items.length < 2) return;
+    let idx = 0;
+
+    setInterval(() => {
+      if (heroRoot?.hasAttribute('data-paused') || document.hidden || rm.matches) return;
+      items[idx].classList.remove('is-active');
+      idx = (idx + 1) % items.length;
+      items[idx].classList.add('is-active');
+    }, 3500);
+  })();
+</script>

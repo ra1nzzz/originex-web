@@ -1,0 +1,19 @@
+# Credentials & local secrets
+.admin-credentials.local.txt
+.env*
+
+# Editor / agent local state
+.workbuddy/
+
+# Astro / Node build artifacts
+web/node_modules/
+web/dist/
+web/.astro/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Cloudflare CLI cache
+.cloudflare/

@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import IntentEditor from '../../components/IntentEditor.astro';
+
+export async function getStaticPaths() {
+  const events = (await getCollection('events')).sort((a, b) => a.data.order - b.data.order);
+  return events.map((entry, idx) => ({
+    params: { slug: entry.data.slug },
+    props: {
+      entry,
+      allEvents: events,
+      prev: idx > 0 ? events[idx - 1].data : null,
+      next: idx < events.length - 1 ? events[idx + 1].data : null,
+    },
+  }));
+}
+
+const { entry, allEvents, prev, next } = Astro.props;
+const ev = entry.data;
+const relatedItems = allEvents.filter((x) => ev.related.includes(x.data.slug));
+---
+
+<BaseLayout title={`${ev.title} · 活动 · 启元 ORIGINEX`} description={ev.lead} hasInnerCss={true}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span class="sep" aria-hidden="true">/</span>
+        <a href="/events/">活动</a><span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">{ev.title}</span>
+      </nav>
+      <h1>{ev.title}</h1>
+      <p class="lead">{ev.lead}</p>
+      <div class="page-meta">
+        <span class="meta-chip" lang="en">{ev.en}</span>
+        <span class="meta-chip">{ev.type}</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container inner-main">
+    <div class="detail-layout">
+      <div>
+        <section class="block prose">
+          <h2>场景介绍</h2>
+          {ev.intro.map((p) => <p>{p}</p>)}
+        </section>
+
+        <section class="block">
+          <h2>常见形式</h2>
+          <ul class="task-list">
+            {ev.formats.map((f) => <li>{f}</li>)}
+          </ul>
+        </section>
+
+        <section class="block">
+          <h2>参与准备</h2>
+          <ul class="task-list">
+            {ev.prepare.map((p) => <li>{p}</li>)}
+          </ul>
+        </section>
+
+        <section class="block">
+          <h2>下一步</h2>
+          <ol class="step-list">
+            {ev.steps.map((s) => (
+              <li><h3>{s.title}</h3><p>{s.body}</p></li>
+            ))}
+          </ol>
+        </section>
+
+        {relatedItems.length > 0 && (
+          <section class="block">
+            <h2>相关场景</h2>
+            <div class="related-grid">
+              {relatedItems.map(({ data }) => (
+                <a class="related-card" href={`/events/${data.slug}/`}>
+                  <div><strong>{data.title}</strong><small>{data.summary}</small></div>
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <nav class="detail-nav" aria-label="场景翻页">
+          {prev ? <a href={`/events/${prev.slug}/`}>← 上一个：{prev.title}</a> : <span></span>}
+          {next ? <a href={`/events/${next.slug}/`}>下一个：{next.title} →</a> : <span></span>}
+        </nav>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <img src={`/assets/${ev.image}`} alt={ev.alt}>
+          <dl style="margin-top:14px">
+            <div><dt>类型</dt><dd>{ev.type}</dd></div>
+            <div><dt>核心目标</dt><dd>交流、动手共创与复盘沉淀</dd></div>
+          </dl>
+        </div>
+        <div class="side-card">
+          <h2>提交活动意向</h2>
+          <IntentEditor defaultText={ev.intent} targetSlug={ev.slug} targetTitle={ev.title} compact={true} />
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

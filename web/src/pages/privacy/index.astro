@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="隐私政策 · 启元 ORIGINEX" description="启元 ORIGINEX 社区官网隐私政策与数据使用说明。" hasInnerCss={true}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">隐私政策</span>
+      </nav>
+      <h1>社区隐私政策</h1>
+      <p class="lead">我们坚持最小化收集原则，只保存你主动提交并授权用于社区协作的信息。</p>
+      <div class="page-meta">
+        <span class="meta-chip" lang="en">PRIVACY POLICY</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container inner-main">
+    <div class="detail-layout">
+      <div>
+        <section class="block prose">
+          <h2>1. 我们收集哪些信息</h2>
+          <p>当你在官网填写「参与意向」并点击提交时，我们会收集你主动填写的称呼、联系方式（微信 / 邮箱 / GitHub ID）、意向方向及参与说明。本网站不使用追踪广告 Cookie。</p>
+        </section>
+        <section class="block prose">
+          <h2>2. 信息如何使用与存储</h2>
+          <p>你提交的意向仅用于启元社区主理人与方向维护者联系你对接共创任务或活动安排，不会出售、出租或用于任何商业营销。数据存储于社区自有服务器数据库中。</p>
+        </section>
+        <section class="block prose">
+          <h2>3. 你的权利</h2>
+          <p>你可以随时联系社区主理人查询、更正或申请删除你此前提交的参与意向记录。</p>
+        </section>
+      </div>
+      <aside>
+        <div class="side-card">
+          <h2>数据最小化承诺</h2>
+          <p>仅在社区共创对接范围内使用你提交的信息。如需删除记录，可通过社区主理人联系处理。</p>
+          <a class="btn btn-outline" href="/join/">返回加入页面</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

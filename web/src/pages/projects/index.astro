@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteMeta } from '../../data/site';
+
+const directions = (await getCollection('directions')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="项目 · 启元 ORIGINEX" description="启元 ORIGINEX 共创方向说明：开源项目、共创实验、产品实践与社区工具。" hasInnerCss={true}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">项目</span>
+      </nav>
+      <h1>项目共创方向</h1>
+      <p class="lead">以真实问题和可复用成果为载体，把想法拆成可以认领的小任务。</p>
+      <div class="page-meta">
+        <span class="meta-chip" lang="en">DIRECTIONS · {directions.length}</span>
+        <span class="meta-chip">{siteMeta.notice}</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container inner-main">
+    <div class="list-toolbar">
+      <div class="filter-row" role="group" aria-label="筛选项目方向">
+        <button class="filter active" id="filter-all" type="button" data-filter="all" aria-pressed="true">全部方向</button>
+        <button class="filter" type="button" data-filter="open" aria-pressed="false">共建方向</button>
+        <button class="filter" type="button" data-filter="idea" aria-pressed="false">探索方向</button>
+      </div>
+      <small id="project-count" aria-live="polite">{directions.length} 个共创方向</small>
+    </div>
+
+    <div class="list-grid">
+      {directions.map(({ data }) => (
+        <article class="dir-card" data-status={data.status}>
+          <div class="dir-card-top">
+            <span class="project-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href={`#${data.icon}`}></use></svg></span>
+            <span class={data.status === 'idea' ? 'status idea' : 'status'}>{data.statusLabel}</span>
+          </div>
+          <h2><a href={`/projects/${data.slug}/`}>{data.title}</a></h2>
+          <p>{data.summary}</p>
+          <div class="dir-card-foot">
+            <span class="en" lang="en">{data.en}</span>
+            <a class="dir-go" href={`/projects/${data.slug}/`} tabindex="-1" aria-hidden="true">
+              查看详情 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg>
+            </a>
+          </div>
+          <span class={`project-graphic ${data.graphic}`} aria-hidden="true"></span>
+        </article>
+      ))}
+    </div>
+    <p class="filter-empty" id="filter-empty" hidden>当前筛选下暂时没有方向。<button type="button" id="reset-filter">显示全部方向</button></p>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const buttons = document.querySelectorAll('.filter-row .filter');
+      const allBtn = document.getElementById('filter-all');
+      const cards = document.querySelectorAll('.dir-card');
+      const countEl = document.getElementById('project-count');
+      const emptyEl = document.getElementById('filter-empty');
+      const resetBtn = document.getElementById('reset-filter');
+
+      function apply(filter) {
+        let visible = 0;
+        cards.forEach((c) => {
+          const match = filter === 'all' || c.dataset.status === filter;
+          c.hidden = !match;
+          if (match) visible++;
+        });
+        buttons.forEach((b) => {
+          const active = b.dataset.filter === filter;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        if (countEl) countEl.textContent = `${visible} 个共创方向`;
+        if (emptyEl) emptyEl.hidden = visible > 0;
+      }
+
+      buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter || 'all')));
+      resetBtn?.addEventListener('click', () => {
+        apply('all');
+        allBtn?.focus();
+      });
+    })();
+  </script>
+</BaseLayout>

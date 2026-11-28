@@ -1,0 +1,48 @@
+name: Deploy ORIGINEX Web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install & Build Astro
+        working-directory: web
+        run: |
+          npm install
+          npx astro build
+
+      - name: Deploy to originex-server
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SERVER_HOST: 203.195.243.62
+          SERVER_USER: yitao
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts
+
+          REL="releases/${GITHUB_SHA::8}_$(date +%Y%m%d%H%M%S)"
+          rsync -az --delete web/dist/ "${SERVER_USER}@${SERVER_HOST}:/var/www/originex/${REL}/"
+
+          ssh -i ~/.ssh/deploy_key "${SERVER_USER}@${SERVER_HOST}" "
+            chmod -R a+rX /var/www/originex/${REL}
+            ln -sfn /var/www/originex/${REL} /var/www/originex/current
+            ls -dt /var/www/originex/releases/*/ | tail -n +6 | xargs -r rm -rf
+            curl -fsS https://originex.cn/api/health
+          "

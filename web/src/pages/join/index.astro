@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import IntentEditor from '../../components/IntentEditor.astro';
+import { siteMeta, joinSteps, faq } from '../../data/site';
+---
+
+<BaseLayout title="加入 · 启元 ORIGINEX" description="加入启元 ORIGINEX 社区共创：三步参与路径、提交参与意向与常见问题。" hasInnerCss={true}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">加入</span>
+      </nav>
+      <h1>加入启元社区共创</h1>
+      <p class="lead">自由、开放、开源、共创、自生长。从认领一件小事开始。</p>
+      <div class="page-meta">
+        <span class="meta-chip" lang="en">JOIN ORIGINEX</span>
+        <span class="meta-chip">{siteMeta.notice}</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container inner-main">
+    <div class="join-grid">
+      <div>
+        <section class="block">
+          <h2>三步开始参与</h2>
+          <ol class="step-list">
+            {joinSteps.map((s) => (
+              <li><h3>{s.title}</h3><p>{s.body}</p></li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="block">
+          <h2>提交我的参与意向</h2>
+          <IntentEditor defaultText={siteMeta.defaultIntent} targetSlug="join" targetTitle="社区共创" />
+        </section>
+      </div>
+
+      <aside>
+        <section class="block">
+          <h2>常见问题</h2>
+          <div class="faq-list">
+            {faq.map((item) => (
+              <details class="faq-item">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,104 @@
+<section class="section container" id="terminal" aria-labelledby="terminal-title">
+  <div class="section-heading">
+    <div>
+      <h2 id="terminal-title">启元交互终端 <span class="heading-line"></span></h2>
+      <p>通过命令行快速了解社区理念、共创方向与加入方式。</p>
+    </div>
+  </div>
+
+  <div class="geek-terminal">
+    <div class="gt-header">
+      <div class="gt-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span>originex-cli — zsh — 100% open</span>
+      <span>UTF-8</span>
+    </div>
+    <div class="gt-body" id="gt-body" tabindex="0" aria-label="终端输出记录">
+      <div class="gt-line">Welcome to 启元 ORIGINEX Terminal. 输入 <strong>help</strong> 查看指令，或点击下方快捷命令。</div>
+    </div>
+    <div class="sr-only" id="gt-live" role="status" aria-live="polite"></div>
+    <div class="gt-chips" role="group" aria-label="快捷命令">
+      <button class="gt-chip" type="button" data-cmd="about">about</button>
+      <button class="gt-chip" type="button" data-cmd="values">values</button>
+      <button class="gt-chip" type="button" data-cmd="doing">doing</button>
+      <button class="gt-chip" type="button" data-cmd="join">join</button>
+      <button class="gt-chip" type="button" data-cmd="clear">clear</button>
+    </div>
+    <form class="gt-form" id="gt-form" autocomplete="off">
+      <span class="gt-prompt" aria-hidden="true"><span class="gt-prompt-full">creator@originex:~$</span><span class="gt-prompt-short">~$</span></span>
+      <input id="gt-input" class="gt-input" type="text" aria-label="输入终端指令" placeholder="输入 help / about / values / doing / join ..." />
+    </form>
+  </div>
+</section>
+
+<style>
+  .geek-terminal{background:#09172e;color:#e6f0ff;border-radius:16px;border:1px solid #1b3560;overflow:hidden;box-shadow:0 16px 36px -12px rgba(10,43,94,.24);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+  .gt-header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#0d213f;border-bottom:1px solid #1b3560;color:#8aa6cf;font-size:12px}
+  .gt-dots{display:flex;gap:6px}
+  .gt-dots span{width:10px;height:10px;border-radius:50%;background:#335180}
+  .gt-body{padding:16px;min-height:120px;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;line-height:1.6}
+  .gt-body:focus-visible{outline:2px solid #4d9bff;outline-offset:-2px}
+  .gt-line{color:#c9dcf7}
+  .gt-line.cmd{color:#66aaff}
+  .gt-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+  .gt-chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #26497d;background:#0f2647;color:#b8d4ff;font:inherit;font-size:12.5px;cursor:pointer}
+  .gt-chip:hover{background:#18396b;color:#fff}
+  .gt-chip:focus-visible{outline:2px solid #4d9bff;outline-offset:2px}
+  .gt-form{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #1b3560;background:#071225}
+  .gt-prompt{color:#4d9bff;white-space:nowrap}
+  .gt-prompt-short{display:none}
+  @media (max-width:540px){.gt-prompt-full{display:none}.gt-prompt-short{display:inline}}
+  .gt-input{flex:1;min-width:0;min-height:44px;padding:0 8px;border-radius:6px;background:transparent;border:1px solid transparent;color:#fff;font:inherit}
+  .gt-input:focus-visible{outline:2px solid #4d9bff;outline-offset:1px;background:#0b1c36}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+
+<script is:inline>
+  (() => {
+    const body = document.getElementById('gt-body');
+    const live = document.getElementById('gt-live');
+    const form = document.getElementById('gt-form');
+    const input = document.getElementById('gt-input');
+    const chips = document.querySelectorAll('.gt-chip');
+    if (!body || !form || !input) return;
+
+    const replies = {
+      help: '可用指令: about（社区简介） | values（核心价值观） | doing（我们在做什么） | join（加入共创） | clear（清屏）',
+      about: '启元 ORIGINEX — 一个属于 AI 时代创作者的开放社区。开源以致远，启元聚同心。',
+      values: '开源 OPEN（成果可复用） · 自由 FREE（不设身份门槛） · 利他 GIVE（互相成就）',
+      doing: '[MOD_01 活动] AI 创作实验 / 线下主题活动 · [MOD_02 项目] 开源共创 · [MOD_03 连接] 跨界组队 · [MOD_04 沉淀] 公共资产',
+      join: '访问 /join/ 页面即可在线提交参与意向，先完成再完美，从认领一件小事开始！',
+    };
+
+    function run(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      if (cmd === 'clear') {
+        body.innerHTML = '';
+        if (live) live.textContent = '终端已清屏。';
+        return;
+      }
+      const cLine = document.createElement('div');
+      cLine.className = 'gt-line cmd';
+      cLine.textContent = 'creator@originex:~$ ' + cmd;
+      body.appendChild(cLine);
+
+      const replyText = replies[cmd] || `未知指令 "${cmd}"，输入 help 查看可用指令。`;
+      const oLine = document.createElement('div');
+      oLine.className = 'gt-line';
+      oLine.textContent = replyText;
+      body.appendChild(oLine);
+      body.scrollTop = body.scrollHeight;
+      if (live) live.textContent = replyText;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      run(input.value);
+      input.value = '';
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => run(chip.dataset.cmd || ''));
+    });
+  })();
+</script>

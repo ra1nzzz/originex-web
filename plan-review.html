@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>启元 ORIGINEX 社区官网 · 架构、内容、共建与文化规划（审阅版）</title>
+  <style>
+    :root {
+      --canvas: #ffffff;
+      --surface: #f6f9fe;
+      --surface-soft: #f1f7ff;
+      --surface-strong: #eaf3ff;
+      --ink: #0a2b5e;
+      --text-secondary: #486482;
+      --text-helper: #405f84;
+      --brand: #0967ee;
+      --brand-strong: #0856cc;
+      --line: #d8e5f5;
+      --line-strong: #b8d3f2;
+      --success: #126b55;
+      --success-bg: #e9f8f3;
+      --warn: #8a5300;
+      --warn-bg: #fff8eb;
+      --radius-card: 14px;
+      --radius-control: 10px;
+      --shadow-card: 0 2px 8px rgba(10, 43, 94, .04), 0 12px 28px -12px rgba(9, 103, 238, .10);
+      font-family: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root { scroll-behavior: auto; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in oklab, var(--canvas) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-control);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--line-strong);
+      background: var(--canvas);
+      color: var(--ink);
+    }
+    .btn:hover { background: var(--surface-soft); text-decoration: none; }
+    .btn-primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--brand-strong); }
+
+    /* Layout */
+    .layout {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 20px 16px 48px; }
+    }
+
+    /* Sidebar TOC */
+    .toc {
+      position: sticky;
+      top: 84px;
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-card);
+    }
+    @media (max-width: 960px) {
+      .toc { position: static; }
+    }
+    .toc-title {
+      margin: 0 0 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-helper);
+    }
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .toc a:hover {
+      background: var(--surface-soft);
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    /* Main Content */
+    .doc {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+    .hero-card {
+      background: linear-gradient(155deg in oklab, var(--canvas) 0%, var(--surface-strong) 100%);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: clamp(24px, 4vw, 38px);
+      box-shadow: var(--shadow-card);
+    }
+    .hero-card h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 32px);
+      line-height: 1.25;
+      letter-spacing: .01em;
+    }
+    .hero-card p {
+      margin: 0 0 22px;
+      color: var(--text-secondary);
+      max-width: 72ch;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi small {
+      display: block;
+      font-size: 12px;
+      color: var(--text-helper);
+      margin-bottom: 4px;
+    }
+    .kpi strong {
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: clamp(20px, 3vw, 30px);
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 84px;
+    }
+    .section-card h2 {
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--surface-strong);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .section-card h3 {
+      margin: 22px 0 10px;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .section-card p { margin: 0 0 12px; color: var(--text-secondary); }
+    .section-card ul, .section-card ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+    .section-card li { margin-bottom: 6px; }
+    .section-card strong { color: var(--ink); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Callouts & Grids */
+    .callout {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--brand);
+      color: var(--ink);
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    .callout.success { background: var(--success-bg); border-left-color: var(--success); }
+    .callout.warn { background: var(--warn-bg); border-left-color: var(--warn); }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    @media (max-width: 760px) {
+      .cards-2, .cards-3 { grid-template-columns: 1fr; }
+    }
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .mini-card p, .mini-card ul {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .mini-card ul { padding-left: 18px; margin-top: 6px; }
+
+    /* Code block */
+    pre {
+      margin: 12px 0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #0d213f;
+      color: #e6f0ff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .9em;
+      background: var(--surface-strong);
+      color: var(--brand-strong);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    /* Interactive Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0 !important;
+      margin: 12px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--brand);
+      flex-shrink: 0;
+    }
+    .checklist input:checked + span {
+      text-decoration: line-through;
+      color: var(--text-helper);
+    }
+
+    @media print {
+      .topbar, .toc { display: none; }
+      body { background: #fff; }
+      .layout { display: block; padding: 0; }
+      .section-card, .hero-card { box-shadow: none; break-inside: avoid; margin-bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>启元 ORIGINEX · 官网全面规划方案</span>
+        <span class="brand-badge">v1.0 审阅稿</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn" href="PLAN.md">查看 Markdown 原文</a>
+        <button class="btn btn-primary" type="button" onclick="window.print()">打印 / 导出 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="目录导航">
+      <p class="toc-title">规划目录</p>
+      <ul>
+        <li><a href="#sec-1">一、现状与单机硬件基线</a></li>
+        <li><a href="#sec-2">二、三阶段演进路线</a></li>
+        <li><a href="#sec-3">三、技术栈与资源预算</a></li>
+        <li><a href="#sec-4">四、弹性架构与单机运维</a></li>
+        <li><a href="#sec-5">五、内容规划与信息架构</a></li>
+        <li><a href="#sec-6">六、社区共建机制</a></li>
+        <li><a href="#sec-7">七、社区文化建设</a></li>
+        <li><a href="#sec-8">八、Phase 1 执行清单</a></li>
+      </ul>
+    </nav>
+
+    <main class="doc">
+      <section class="hero-card">
+        <h1>启元 ORIGINEX 社区官网建设规划</h1>
+        <p>面向唯一生产服务器 <code>originex-server (203.195.243.62)</code> 与现有 v1.3 蓝白星轨原型，兼顾<strong>单机极致轻量、未来弹性可扩展、内容真实化、低门槛共建机制与社区文化落地</strong>的完整方案。</p>
+        <div class="kpi-grid">
+          <div class="kpi"><small>生产机算力基线</small><strong>4 vCPU / 3.6 GiB</strong></div>
+          <div class="kpi"><small>可用磁盘空间</small><strong>25 GB（无 Docker）</strong></div>
+          <div class="kpi"><small>全栈常驻内存预算</small><strong>~500–700 MiB</strong></div>
+          <div class="kpi"><small>推荐核心技术栈</small><strong>Astro 5 + PocketBase</strong></div>
+        </div>
+      </section>
+
+      <section class="section-card" id="sec-1">
+        <h2><span class="sec-num">01</span>现状诊断与单机硬件约束</h2>
+        <div class="cards-2">
+          <div class="mini-card">
+            <h4>服务器实测基线（originex-server）</h4>
+            <ul>
+              <li><strong>配置</strong>：4 vCPU、3.6 GiB RAM（+1.9 GiB Swap）、40 GB 磁盘（剩余 25 GB）。</li>
+              <li><strong>已装环境</strong>：Caddy v2.11.7（已运行，服务 <code>/var/www/originex</code>）、Node.js v22.23.4、Python 3.12.3、无 Docker。</li>
+              <li><strong>三大铁律</strong>：构建外移（不在生产机跑 build）、原生托管不装 Docker（省 400MB+ 内存）、静态 HTML 直出 + 大图外置对象存储。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>现有 v1.3 原型诊断</h4>
+            <ul>
+              <li><strong>可复用资产</strong>：<code>fusion.css</code> 视觉 Token（WCAG ≥ 4.5:1、≥44px 命中区）、<code>site-data.js</code> 结构化数据契约、剪贴板三级回退。</li>
+              <li><strong>待解决痛点</strong>：首页处于 <code>.coming-overlay</code> 锁屏态、全站为 DEMO 示例数据、首页与内页双源维护、<code>?id=</code> 路由不利于 SEO/微信预览、Google Fonts 与 <code>esm.sh</code> 外链阻塞风险。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="sec-2">
+        <h2><span class="sec-num">02</span>总体演进路线（三阶段平滑升级）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>阶段</th><th>周期</th><th>核心交付目标</th><th>架构形态</th><th>升级触发条件</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phase 1<br>MVP 正式上线</strong></td>
+                <td>1–2 周</td>
+                <td>替换正式 Logo、真实项目/活动/成员故事与《隐私政策》；移除 <code>.coming-overlay</code> 锁屏与 DEMO 声明；本地化字体与图标；打通<strong>在线意向提交 + 飞书通知 + 剪贴板兜底</strong>。</td>
+                <td>静态前端 + PocketBase 单二进制</td>
+                <td>在研项目 &gt; 6 个，或需沉淀图文复盘与频繁更新任务清单</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 2<br>内容与社区扩展</strong></td>
+                <td>1–2 月</td>
+                <td>全面切至 <strong>Astro 5 SSG + Content Collections</strong>，消除双源维护；扩充「方向 → 项目 → 可认领微任务」与活动复盘；接入 <strong>Pagefind</strong> 中文搜索、RSS 与专属 OG 图。</td>
+                <td>Astro 纯静态 + Git PR 共创 + Pagefind + PocketBase</td>
+                <td>需 GitHub/飞书登录认领任务、活动限额核销或成员贡献主页</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 3<br>交互与账号扩展</strong></td>
+                <td>3 月+</td>
+                <td>接入 GitHub / 飞书 / 邮箱免密登录；用 <strong>Astro Islands</strong> 局部水合实现任务认领面板与活动实时余量；上线共建者名录与贡献勋章。</td>
+                <td>Astro（SSG + Islands/局部 SSR）+ PocketBase + Node/Python 微接口</td>
+                <td>日活破万或并发写 &gt; 500 TPS，迁出静态层至边缘节点</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-card" id="sec-3">
+        <h2><span class="sec-num">03</span>推荐技术栈与单机资源预算</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>层级</th><th>选型方案</th><th>核心优势（适配 4C 3.6G 单机）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>前端框架</strong></td><td><strong>Astro 5</strong>（SSG + Islands）</td><td>100% 复用现有 CSS Token；静态页 0 KB 框架 JS；预渲染解决 SEO 与分享卡片；按需可加 <code>@astrojs/node</code> 开启局部 SSR。</td></tr>
+              <tr><td><strong>内容源 CMS</strong></td><td><strong>Astro Content Collections</strong> + PocketBase Admin</td><td>项目/复盘/故事走 Git Markdown + Zod 校验（非技术运营可接 Pages CMS）；高频开关与报名数据走 PocketBase。</td></tr>
+              <tr><td><strong>后端与数据库</strong></td><td><strong>PocketBase</strong>（Go + SQLite WAL）+ Node 22 / Python 3.12</td><td>~18 MB 单文件、常驻 <strong>30–60 MiB</strong>，自带 SQLite WAL、REST API、权限规则与 OAuth；复杂飞书/AI 扩展用现成 Node(Hono)/Python(FastAPI)。</td></tr>
+              <tr><td><strong>报名与风控</strong></td><td>原生 API + 飞书 Webhook + 剪贴板回退</td><td>保留剪贴板回退防丢失；蜜罐字段 + 渲染时间戳 + IP 限流（必要时 Cloudflare Turnstile）防刷；<code>pb_hooks</code> 秒推飞书群。</td></tr>
+              <tr><td><strong>搜索 / 统计 / 缓存</strong></td><td><strong>Pagefind</strong> + CF Analytics + <strong>三级无 Redis 缓存</strong></td><td>Pagefind 构建期索引（服务端 0 内存支持中文）；不装 Redis，靠 CDN 边缘 → Caddy + Linux Page Cache → 进程内短 TTL 缓存。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout success">
+          <strong>资源预算结论：</strong>Phase 1–3 全功能开启，整机常驻内存仅 <strong>~500–700 MiB</strong>（占 3.6 GiB 的 &lt; 20%），磁盘增量 &lt; 2.5 GB，预留 ~2.8 GiB 给 OS Page Cache，Swap 保持零抖动。
+        </div>
+      </section>
+
+      <section class="section-card" id="sec-4">
+        <h2><span class="sec-num">04</span>弹性架构与单机运维规范</h2>
+        <div class="cards-2">
+          <div class="mini-card">
+            <h4>平滑迁移与故障隔离</h4>
+            <ul>
+              <li>沿用 <code>site-data.js</code> 字段契约拆分为 <code>directions / projects / events / stories / site</code> Collections。</li>
+              <li>Caddy 配置 <strong>301 重定向</strong>，让旧链接 <code>/pages/project.html?id=...</code> 无损跳至 <code>/projects/.../</code>。</li>
+              <li>静态页与 <code>/api/v1/*</code> 严格隔离，后端重启时官网 100% 正常浏览，表单超时 3s 自动回退剪贴板。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>Caddy 多站点、灰度与边缘迁出</h4>
+            <ul>
+              <li><code>current -&gt; releases/&lt;sha&gt;</code> 软链原子发布，0 毫秒停机回滚。</li>
+              <li>同台 Caddy 隔离 <code>staging</code>（<code>basic_auth</code> + <code>noindex</code>）与 <code>canary</code>（Cookie 灰度分流）。</li>
+              <li>接入 <strong>Cloudflare CDN</strong>；遇流量洪峰 5 分钟可将静态层迁至 CF Pages / EdgeOne Pages，本机专注跑 <code>api.originnex.org</code>。</li>
+            </ul>
+          </div>
+        </div>
+        <h3>服务器目录与 3-2-1 防丢数规范</h3>
+<pre><code>/var/www/originex/{current,releases,staging,canary}   # 纯静态产物（与数据物理隔离）
+/opt/originex/{bin/pocketbase,pb_hooks,scripts}       # systemd 守护，MemoryMax=768M 硬护栏
+/var/lib/originex/{pb_data,backups}                   # SQLite WAL + 每日 03:30 加密快照
+# + Litestream 实时流式同步 SQLite WAL 至 Cloudflare R2 / 腾讯云 COS（RPO ≈ 1 秒）</code></pre>
+      </section>
+
+      <section class="section-card" id="sec-5">
+        <h2><span class="sec-num">05</span>内容规划与信息架构</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>内容模块</th><th>正式上线内容标准</th><th>更新节奏</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>首屏与价值观</strong></td><td>保留蓝白星轨与「开源 / 自由 / 利他」定位，替换正式授权 SVG Logo，移除 <code>V1 CONCEPT</code> 标签。</td><td>季度微调</td></tr>
+              <tr><td><strong>方向与在研项目</strong></td><td>升级为「<strong>方向 → 真实项目 → 可认领微任务</strong>」，每项目必含一句话目标、阶段、发起人、仓库链接与 2–5 个明确任务。</td><td>周更</td></tr>
+              <tr><td><strong>活动预告与复盘</strong></td><td>区分「即将举办（时间/地点/余量）」与「往期复盘（现场精选图≤5张、产出链接、核心结论）」，高清大图存对象存储。</td><td>双周/月更</td></tr>
+              <tr><td><strong>成员故事与成果墙</strong></td><td>替换为<strong>书面授权的真实成员</strong>故事与头像，关联其参与过的真实项目；新增社区开源成果展示墙。</td><td>月更</td></tr>
+              <tr><td><strong>加入与合规页</strong></td><td>打通真实意向提交与飞书引导；补齐<strong>《隐私政策》</strong>、<strong>《开源与共创协议声明》</strong>与公开联系邮箱；为 <code>/archive/*</code> 加 <code>noindex</code>。</td><td>低频</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-card" id="sec-6">
+        <h2><span class="sec-num">06</span>社区共建机制（进得来、留得住、产得出）</h2>
+        <div class="cards-3">
+          <div class="mini-card">
+            <h4>1. 四层参与漏斗</h4>
+            <ul>
+              <li><strong>围观者</strong>：零门槛看复盘、用工具。</li>
+              <li><strong>首任务认领者</strong>：认领 2–4 小时新手任务（文档/测试/纪要）。</li>
+              <li><strong>长期共建者</strong>：完成 ≥2 个任务，进入名录与官网署名。</li>
+              <li><strong>方向主理人</strong>：轮值负责任务拆解与复盘沉淀。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>2. Git + 飞书双轨协作</h4>
+            <ul>
+              <li><strong>技术/文档向</strong>：GitHub Issue 标明难度与完成标准（DoD）→ PR 合并自动同步官网。</li>
+              <li><strong>创意/运营向</strong>：官网提交或飞书多维表格认领 → 群内同步进度 → 主理人归档署名。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>3. 7 天轻量闭环与激励</h4>
+            <ul>
+              <li>单任务严格控制在 <strong>1 周内可交付</strong>，大目标必须拆分子里程碑。</li>
+              <li>7 天未更新可温和提醒或「无责释放回任务池」，方便他人接力。</li>
+              <li>明确开源协议（MIT / Apache-2.0 / CC BY-SA 4.0）与作品署名权。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="sec-7">
+        <h2><span class="sec-num">07</span>社区文化建设（「开源 · 自由 · 利他」落地）</h2>
+        <div class="cards-2">
+          <div class="mini-card">
+            <h4>三大常态化社区仪式</h4>
+            <ul>
+              <li><strong>线下主题活动</strong>（双月/季度）：围绕 AI 实践开展面对面主题分享、圆桌交流与轻量共创，官网设专题页沉淀纪要与成果。</li>
+              <li><strong>AI 创作实验</strong>（月度）：围绕前沿工具/工作流做小步实验，官网发布实验结论。</li>
+              <li><strong>双周 Demo Day &amp; 复盘夜</strong>：60 分钟线上连麦，只讲「做出了什么 / 踩了什么坑」，拒绝纯 PPT 吹水。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>沟通准则与反内耗机制</h4>
+            <ul>
+              <li><strong>开源 OPEN</strong>：不只开源代码，更开源踩坑笔记、Prompt 思路与失败复盘。</li>
+              <li><strong>自由 FREE</strong>：去头衔化，不以职级学历论资排辈，跨界组队平等协作。</li>
+              <li><strong>利他 GIVE</strong>：新人 72 小时破冰响应 SOP；主群聚焦项目与任务，闲聊分流，保持高信噪比。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="sec-8">
+        <h2><span class="sec-num">08</span>Phase 1 落地执行 Checklist</h2>
+        <p>本清单支持直接勾选追踪当前准备进度（仅本地展示）：</p>
+        <ul class="checklist">
+          <li><label><input type="checkbox"><span><strong>内容与合规就绪</strong>：确定正式 SVG Logo；收集 3–4 个真实在研项目与新手任务；整理 3 位授权成员故事；起草《隐私政策》。</span></label></li>
+          <li><label><input type="checkbox"><span><strong>服务端底座初始化</strong>：在 <code>originex-server</code> 创建 <code>originex</code> 用户与标准目录；部署 PocketBase（<code>127.0.0.1:8090</code>，<code>MemoryMax=768M</code>）与 <code>Litestream</code> 异地备份。</span></label></li>
+          <li><label><input type="checkbox"><span><strong>前端本地化与解锁</strong>：本地打包字体与 <code>morphicons</code> 消除外链阻塞；接入在线意向提交 + 飞书 Webhook；移除 <code>.coming-overlay</code> 锁屏并发布至 <code>current</code>。</span></label></li>
+          <li><label><input type="checkbox"><span><strong>域名、CDN 与真机验收</strong>：绑定域名并接入 Cloudflare（Full Strict）；在 <code>staging</code> 环境完成手机触摸、Safari/Firefox 与读屏实测。</span></label></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+---
+interface Props {
+  defaultText: string;
+  targetSlug?: string;
+  targetTitle?: string;
+  compact?: boolean;
+}
+
+const { defaultText, targetSlug = 'general', targetTitle = '社区共创', compact = false } = Astro.props;
+---
+
+<form class="intent-editor" data-intent-form data-default-text={defaultText} data-target-slug={targetSlug}>
+  <div class={compact ? 'intent-meta-grid is-compact' : 'intent-meta-grid'}>
+    <div>
+      <label class="field-label" for={`name-${targetSlug}`}>你的称呼</label>
+      <input class="intent-input" id={`name-${targetSlug}`} name="name" type="text" placeholder="例如：小陈 / @chen" autocomplete="name" />
+    </div>
+    <div>
+      <label class="field-label" for={`contact-${targetSlug}`}>联系方式（微信 / 邮箱 / GitHub）</label>
+      <input class="intent-input" id={`contact-${targetSlug}`} name="contact" type="text" placeholder="方便主理人联系你" autocomplete="email" inputmode="text" />
+    </div>
+  </div>
+
+  <!-- Honeypot for anti-spam -->
+  <div class="hp-field" aria-hidden="true">
+    <label for={`hp-${targetSlug}`}>Website</label>
+    <input id={`hp-${targetSlug}`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <label class="field-label" for={`intent-text-${targetSlug}`}>我的参与意向（{targetTitle}）</label>
+  <textarea id={`intent-text-${targetSlug}`} name="intent" rows={compact ? 3 : 4} aria-describedby={`intent-hint-${targetSlug}`}>{defaultText}</textarea>
+
+  <div class="field-row">
+    <p class="field-hint" id={`intent-hint-${targetSlug}`}>写清想参与的方向、能投入的时间和一个可以认领的小任务。</p>
+    <button class="reset-intent" type="button" data-reset-intent>恢复示例文案</button>
+  </div>
+
+  <label class="consent-row">
+    <input type="checkbox" name="consent" data-consent />
+    <span>我已阅读 <a href="/privacy/" target="_blank" rel="noopener">《社区隐私政策》</a>，同意仅用于启元社区共创联系。</span>
+  </label>
+
+  <div class="intent-actions">
+    <button class="btn btn-primary" type="submit" data-submit-intent>
+      <span class="btn-text">提交参与意向</span>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg>
+    </button>
+  </div>
+  <p class="intent-feedback" role="status" aria-live="polite" data-intent-feedback></p>
+</form>
+
+<style>
+  .intent-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}
+  .intent-meta-grid.is-compact{grid-template-columns:1fr;gap:10px}
+  .intent-input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-control);font:inherit;color:var(--ink);background:var(--canvas)}
+  .intent-input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .consent-row{display:flex;align-items:flex-start;gap:10px;margin:12px 0 4px;font-size:13px;line-height:1.6;color:var(--text-secondary);cursor:pointer;min-height:44px;padding-top:6px}
+  .consent-row input{width:18px;height:18px;margin-top:2px;accent-color:var(--brand);flex-shrink:0}
+  .consent-row a{color:var(--brand-strong);text-decoration:underline;padding:10px 0}
+</style>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-intent-form]').forEach((form) => {
+      if (form.dataset.bound) return;
+      form.dataset.bound = '1';
+
+      const textarea = form.querySelector('textarea[name="intent"]');
+      const nameInput = form.querySelector('input[name="name"]');
+      const contactInput = form.querySelector('input[name="contact"]');
+      const consentInput = form.querySelector('input[data-consent]');
+      const honeypot = form.querySelector('input[name="website"]');
+      const feedback = form.querySelector('[data-intent-feedback]');
+      const submitBtn = form.querySelector('[data-submit-intent]');
+      const resetBtn = form.querySelector('[data-reset-intent]');
+      const defaultText = form.dataset.defaultText || '';
+      const targetSlug = form.dataset.targetSlug || 'general';
+      let firstInputAt = 0;
+
+      [textarea, nameInput, contactInput].forEach((el) => {
+        el?.addEventListener('input', () => {
+          if (!firstInputAt) firstInputAt = Date.now();
+        }, { once: true });
+      });
+
+      function setFeedback(msg, tone = '') {
+        if (!feedback) return;
+        feedback.textContent = msg;
+        if (tone) feedback.dataset.tone = tone;
+        else delete feedback.dataset.tone;
+      }
+
+      resetBtn?.addEventListener('click', () => {
+        textarea.value = defaultText;
+        textarea.removeAttribute('aria-invalid');
+        setFeedback('已恢复示例文案。', '');
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const intent = textarea.value.trim();
+        if (!intent) {
+          textarea.setAttribute('aria-invalid', 'true');
+          setFeedback('请先填写你的参与意向。', 'error');
+          textarea.focus();
+          return;
+        }
+        textarea.removeAttribute('aria-invalid');
+
+        if (consentInput && !consentInput.checked) {
+          setFeedback('请先勾选同意《社区隐私政策》。', 'error');
+          consentInput.focus();
+          return;
+        }
+
+        // Anti-spam: honeypot or instant bot submit (<800ms after first input)
+        if (honeypot?.value || (firstInputAt && Date.now() - firstInputAt < 800)) {
+          setFeedback('参与意向已提交，感谢！', 'success');
+          return;
+        }
+
+        const span = submitBtn?.querySelector('.btn-text');
+        const originalLabel = span?.textContent || '提交参与意向';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          if (span) span.textContent = '提交中...';
+        }
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+
+        try {
+          const res = await fetch('/api/v1/intents', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              name: nameInput?.value.trim() || '匿名创作者',
+              contact: contactInput?.value.trim() || '',
+              target: targetSlug,
+              intent,
+              source: location.pathname,
+            }),
+          });
+          clearTimeout(timer);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          setFeedback('参与意向已提交至社区后台，主理人会尽快与你联系！', 'success');
+        } catch {
+          clearTimeout(timer);
+          setFeedback('提交失败，请检查网络后重试（已为你保留输入内容）。', 'error');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            if (span) span.textContent = originalLabel;
+          }
+        }
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,49 @@
+/* ORIGINEX v1.2 — enhancement layer.
+   Scope: Lucide icon sizing, one geometric decorative family, hover/focus feedback,
+   the single signature hero motion, and reduced-motion fallbacks.
+   Base tokens live in fusion.css; this file must not redefine them. */
+
+.icon{display:inline-block;flex:0 0 auto;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+
+.btn .icon,.text-link .icon{width:17px;height:17px;transition:transform 180ms var(--ease)}
+.btn:hover .icon,.text-link:hover .icon,.btn:focus-visible .icon,.text-link:focus-visible .icon{transform:translate(2px,-2px)}
+.header .menu-icon{width:25px;height:25px;stroke-width:2}
+.menu-toggle[aria-expanded="true"]{background:var(--surface-strong);border-color:var(--line-strong);color:var(--brand-strong)}
+
+.project-icon .icon{width:24px;height:24px}
+.project-open .icon{width:19px;height:19px;transition:transform 220ms var(--ease)}
+.project-open:hover .icon,.project-open:focus-visible .icon{transform:translate(2px,-2px)}
+.value-icon .icon{width:33px;height:33px;stroke-width:1.75}
+.event-meta .icon{width:16px;height:16px}
+.event-action .icon{width:17px;height:17px;transition:transform 180ms var(--ease)}
+.event-action:hover .icon,.event-action:focus-visible .icon{transform:translate(2px,-2px)}
+
+/* One decorative family: abstract blue geometry, never a UI icon at illustration scale. */
+.project-graphic{position:absolute;right:-18px;bottom:-30px;width:112px;height:92px;opacity:.5;transform:rotate(-12deg);pointer-events:none;z-index:0}
+.graphic-layer{border:14px solid #a1caff;border-radius:20px;box-shadow:inset 0 0 22px #2377df,0 0 0 12px #eff7ff,0 0 0 22px #aacbff}
+.graphic-orb{border-radius:50%;background:radial-gradient(circle at 25% 20%,#fff,#aed9ff 25%,#418bf2 66%,#1b4aa7);box-shadow:0 0 0 12px #dceeff}
+.graphic-cube{background:linear-gradient(145deg,#b6d8ff,#307ce0);clip-path:polygon(50% 0,100% 25%,100% 76%,50% 100%,0 76%,0 25%)}
+.graphic-rings{border-radius:50%;border:1px solid #9fc6f5;background:repeating-radial-gradient(circle at 50% 50%,#cfe4ff 0 8px,transparent 8px 18px)}
+
+/* State feedback: border/color change only, component dimensions stay stable. */
+.project-card:hover,.project-card:focus-within{border-color:#9fc2ec}
+/* v1.3: card titles and the inline join link became real navigation — keep a 44px hit area. */
+.project-card h3 a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.project-card h3 a:hover,.project-card h3 a:focus-visible{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+/* Inline sentence link: vertical padding enlarges the hit area without lifting the baseline. */
+.join-note a{padding:14px 0;color:var(--brand-strong);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.event-card:hover,.event-card:focus-within{border-color:#9fc2ec}
+.event-action:hover{color:var(--brand)}
+.mobile-nav a:focus-visible,.desktop-nav a:focus-visible,.footer nav a:focus-visible{border-radius:6px}
+
+/* The only signature motion: star-orbit arrival in the first viewport. */
+.hero-art img{transform-origin:58% 48%;animation:orbit-arrive 750ms var(--ease) both}
+@keyframes orbit-arrive{from{opacity:.7;transform:scale(.965);clip-path:inset(7% 0 0 16%)}to{opacity:1;transform:scale(1);clip-path:inset(0 0 0 0)}}
+
+@media(max-width:810px){.hero-art img{animation-duration:500ms}}
+@media(prefers-reduced-motion:reduce){
+  .hero-art img,.dialog{animation:none}
+  .btn .icon,.text-link .icon,.project-open .icon,.event-action .icon{transition:none}
+  .btn:hover .icon,.text-link:hover .icon,.project-open:hover .icon,.event-action:hover .icon,
+  .btn:focus-visible .icon,.text-link:focus-visible .icon,.project-open:focus-visible .icon,.event-action:focus-visible .icon{transform:none}
+}

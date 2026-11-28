@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /archive/
+Disallow: /_/
+Disallow: /api/
+
+Sitemap: https://originex.cn/sitemap.xml

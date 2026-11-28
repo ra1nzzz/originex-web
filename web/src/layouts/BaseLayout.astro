@@ -1,0 +1,172 @@
+---
+import SvgSprite from '../components/SvgSprite.astro';
+import { siteMeta } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  isLocked?: boolean;
+  isHome?: boolean;
+  hasInnerCss?: boolean;
+}
+
+const {
+  title,
+  description = '启元 ORIGINEX — 一个属于 AI 时代创作者的开放社区。开源、自由、利他，共创真实成果。',
+  isLocked = false,
+  isHome = false,
+  hasInnerCss = false,
+} = Astro.props;
+
+const homePrefix = isHome ? '' : '/';
+const pathname = Astro.url.pathname;
+const canonicalUrl = `https://${siteMeta.domain}${pathname}`;
+const isActive = (prefix: string) =>
+  prefix === '/' ? pathname === '/' : pathname.startsWith(prefix);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonicalUrl}>
+  <meta property="og:site_name" content="启元 ORIGINEX">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={canonicalUrl}>
+  <meta property="og:image" content={`https://${siteMeta.domain}/assets/logo.png`}>
+  <meta name="twitter:card" content="summary">
+  <title>{title}</title>
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="stylesheet" href="/assets/fusion.css">
+  <link rel="stylesheet" href="/assets/fusion-enhance.css">
+  {hasInnerCss && <link rel="stylesheet" href="/assets/inner.css">}
+  {isLocked && (
+    <style>
+      html:has(body.is-locked),body.is-locked{overflow:hidden;height:100dvh;overscroll-behavior:none;touch-action:none}
+      .coming-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;overflow:hidden;overscroll-behavior:contain;background:color-mix(in oklab,var(--surface,#f6f9fe) 68%,transparent);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+      .coming-card{width:min(540px,100%);padding:clamp(32px,6vw,52px) clamp(24px,5vw,44px);text-align:center;border-radius:20px;border:1px solid color-mix(in oklab,var(--line-strong,#b8d3f2) 75%,transparent);background:linear-gradient(160deg in oklab,color-mix(in oklab,var(--canvas,#fff) 92%,transparent),color-mix(in oklab,var(--surface,#f6f9fe) 88%,transparent));box-shadow:0 4px 12px rgba(10,43,94,.05),0 24px 48px -12px rgba(9,103,238,.14)}
+      .coming-brand{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;background:var(--surface-strong,#eaf3ff);border:1px solid var(--line,#d8e5f5);color:var(--brand,#0967ee);font-size:13px;font-weight:600;letter-spacing:.04em;margin-bottom:22px}
+      .coming-brand img{width:18px;height:18px;display:block}
+      .coming-title{margin:0 0 14px;font-size:clamp(28px,5vw,40px);line-height:1.25;font-weight:700;color:var(--ink,#0a2b5e);letter-spacing:.04em;text-wrap:balance}
+      .coming-subtitle{margin:0;font-size:clamp(15px,2.2vw,17px);line-height:1.7;color:var(--text-secondary,#486482);text-wrap:pretty}
+    </style>
+  )}
+</head>
+<body class={isLocked ? 'fusion is-locked' : 'fusion'}>
+  <SvgSprite />
+  <a class="skip-link" href="#main" inert={isLocked || undefined}>跳转到正文</a>
+  <div class="announcement" inert={isLocked || undefined}>
+    <strong lang="en">OPEN · FREE · GIVE</strong>
+    <span class="sep" aria-hidden="true">/</span>
+    <span id="banner-text">{siteMeta.banner}</span>
+  </div>
+
+  <header class="header" id="top" inert={isLocked || undefined}>
+    <div class="container header-inner">
+      <a class="brand" href={isHome ? '#top' : '/'} aria-label="启元 ORIGINEX 首页">
+        <img src="/assets/logo.png" alt="">
+        <span><strong>启元 ORIGINEX</strong><small>开源以致远，启元聚同心</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href={`${homePrefix}#values`}>理念</a>
+        <a href="/projects/" aria-current={isActive('/projects') ? 'page' : undefined}>项目</a>
+        <a href="/events/" aria-current={isActive('/events') ? 'page' : undefined}>活动</a>
+        <a href={`${homePrefix}#stories`}>故事</a>
+        <a href="/join/" aria-current={isActive('/join') ? 'page' : undefined}>加入</a>
+      </nav>
+      <div class="header-right">
+        <a class="btn btn-primary small" href="/join/">立即加入 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
+        <button class="menu-toggle" type="button" aria-label="打开导航" aria-controls="mobile-nav" aria-expanded="false">
+          <svg class="icon menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path id="menu-morph-path" d="M4 5h16M4 12h16M4 19h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动导航" hidden>
+      <a href={`${homePrefix}#values`}>理念</a>
+      <a href="/projects/" aria-current={isActive('/projects') ? 'page' : undefined}>项目</a>
+      <a href="/events/" aria-current={isActive('/events') ? 'page' : undefined}>活动</a>
+      <a href={`${homePrefix}#stories`}>故事</a>
+      <a href="/join/" aria-current={isActive('/join') ? 'page' : undefined}>加入</a>
+      <a href="/privacy/" aria-current={isActive('/privacy') ? 'page' : undefined}>隐私政策</a>
+    </nav>
+  </header>
+
+  <main id="main" inert={isLocked || undefined}>
+    <slot />
+  </main>
+
+  <footer class="footer" inert={isLocked || undefined}>
+    <div class="container footer-inner">
+      <a class="brand" href={isHome ? '#top' : '/'}>
+        <img src="/assets/logo.png" alt="">
+        <span><strong>启元 ORIGINEX</strong><small>开源以致远，启元聚同心</small></span>
+      </a>
+      <nav aria-label="页脚导航">
+        <a href={`${homePrefix}#values`}>理念</a>
+        <a href="/projects/">项目</a>
+        <a href="/events/">活动</a>
+        <a href={`${homePrefix}#stories`}>故事</a>
+        <a href="/join/">加入</a>
+        <a href="/privacy/">隐私政策</a>
+      </nav>
+      <small>© 2026 ORIGINEX · OPEN SOURCE COMMUNITY</small>
+    </div>
+  </footer>
+
+  {isLocked && (
+    <div class="coming-overlay" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="coming-title" aria-describedby="coming-subtitle">
+      <div class="coming-card">
+        <div class="coming-brand"><img src="/assets/logo.png" alt=""><span>启元 ORIGINEX</span></div>
+        <h1 class="coming-title" id="coming-title">启元伊始 万物待新</h1>
+        <p class="coming-subtitle" id="coming-subtitle">启元社区官网奋力更新中，敬请期待。</p>
+      </div>
+    </div>
+  )}
+
+  <script is:inline>
+    (() => {
+      const btn = document.querySelector('.menu-toggle');
+      const nav = document.getElementById('mobile-nav');
+      const path = document.getElementById('menu-morph-path');
+      if (!btn || !nav) return;
+
+      const OPEN_D = 'M4 5h16M4 12h16M4 19h16';
+      const CLOSE_D = 'M6 6l12 12M18 6L6 18';
+
+      function setOpen(open) {
+        if (open) nav.removeAttribute('hidden');
+        else nav.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
+        if (path) path.setAttribute('d', open ? CLOSE_D : OPEN_D);
+      }
+
+      btn.addEventListener('click', () => setOpen(nav.hasAttribute('hidden')));
+
+      nav.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => setOpen(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !nav.hasAttribute('hidden')) {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!nav.hasAttribute('hidden') && !nav.contains(e.target) && !btn.contains(e.target)) {
+          setOpen(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

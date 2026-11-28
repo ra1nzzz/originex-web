@@ -1,0 +1,42 @@
+<section class="section container" id="pillars" aria-labelledby="pillars-title">
+  <div class="section-heading">
+    <div>
+      <h2 id="pillars-title">我们正在一起做什么 <span class="heading-line"></span></h2>
+      <p>活动、项目、连接与沉淀——让每一次参与都留下可复用的公共资产。</p>
+    </div>
+  </div>
+
+  <div class="pillars-grid">
+    <a class="pillar-item" href="/events/">
+      <div class="pillar-head"><span>MOD_01</span><span>ACT</span></div>
+      <h3>活动</h3>
+      <p>AI 创作实验、线下主题活动、开放主题交流——高密度灵感碰撞与实践现场。</p>
+    </a>
+    <a class="pillar-item" href="/projects/">
+      <div class="pillar-head"><span>MOD_02</span><span>PRJ</span></div>
+      <h3>项目</h3>
+      <p>开源项目、共创实验、真实产品实践——把好想法拆成可认领的小任务。</p>
+    </a>
+    <a class="pillar-item" href="/join/">
+      <div class="pillar-head"><span>MOD_03</span><span>NET</span></div>
+      <h3>连接</h3>
+      <p>连接创作者、高校、社区、创业者与产业伙伴，跨越身份门槛自由组队。</p>
+    </a>
+    <a class="pillar-item" href="/projects/">
+      <div class="pillar-head"><span>MOD_04</span><span>ARC</span></div>
+      <h3>沉淀</h3>
+      <p>让每一次活动、项目和踩坑经验留下可检索、可复用的公共资产。</p>
+    </a>
+  </div>
+</section>
+
+<style>
+  .pillars-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  @media (max-width:960px){.pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:540px){.pillars-grid{grid-template-columns:1fr}}
+  .pillar-item{display:block;background:var(--canvas,#fff);border:1px solid var(--line,#d8e5f5);border-radius:var(--radius-card,14px);padding:20px;transition:border-color .18s,background-color .18s}
+  .pillar-item:hover,.pillar-item:focus-visible{border-color:var(--line-strong,#b8d3f2);background:var(--surface,#f6f9fe);text-decoration:none}
+  .pillar-head{display:flex;justify-content:space-between;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--brand,#0967ee);font-weight:600;margin-bottom:10px}
+  .pillar-item h3{margin:0 0 8px;font-size:18px;color:var(--ink,#0a2b5e)}
+  .pillar-item p{margin:0;font-size:14px;color:var(--text-secondary,#486482);line-height:1.6}
+</style>
