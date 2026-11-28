@@ -1,45 +1,72 @@
-# 启元 ORIGINNEX · 官网概念演示
+# 启元 ORIGINEX · 社区官网
 
-纯前端静态官网：融合版首页 + 5 个内页。无构建步骤、无依赖、无后端、无数据库、无统计脚本，双击 `index.html` 用 `file://` 直接打开即可浏览；`dist/` 是可直接静态托管的同步副本。
+> 开放、自由、利他的 AI 时代创作者社区官网  
+> 线上地址：**https://originex.cn** · 管理后台：**https://originex.cn/_/** · GitHub：**https://github.com/ra1nzzz/originex-web**
 
-## 页面
+---
 
-| 入口 | 说明 |
-|---|---|
-| `index.html` | 首页：社区理念、项目共创、活动回顾、成员故事、加入邀约；项目卡与活动卡链接到内页 |
-| `pages/projects.html` | 项目方向列表（4 个示例方向，支持筛选与空状态） |
-| `pages/project.html?id=<slug>` | 方向详情：做什么、可认领的小任务、参与路径、概览、相关方向与参与意向 |
-| `pages/events.html` | 活动场景列表（3 个示例场景） |
-| `pages/event.html?id=<slug>` | 场景详情：常见形式、准备事项、下一步、概览与参与意向 |
-| `pages/join.html` | 加入共创说明：三步路径、参与意向、参与须知、常见问题 |
+## 技术栈与架构
 
-可用 slug：`open-source` `creative-lab` `product-build` `community-tools`；`ai-lab` `niukathon` `community-talk`。未知或缺失 `?id=` 会显示空状态与返回列表链接，不会渲染空白页。
+- **前端框架**：[Astro 5](https://astro.build/)（纯静态预渲染 SSG，默认 0 KB 框架 JS）
+- **内容源（Git-based CMS）**：Astro Content Collections（`web/src/content/`）+ **Pages CMS**（`.pages.yml`）
+- **后端与数据库**：[PocketBase](https://pocketbase.io/)（单二进制 + SQLite WAL，负责参与意向收集与后台管理）
+- **Web 网关与 TLS**：[Caddy v2](https://caddyserver.com/)（自动申请与续签 Let's Encrypt 证书、HTTP/3、Zstd 压缩、API 反代与原子软链发布）
+- **CI/CD**：GitHub Actions（`.github/workflows/deploy.yml`）
 
-## 资源
+---
 
-- `assets/site-data.js`：**唯一静态数据源**，挂载到 `window.ORIGINNEX_DATA`。包含 `meta` / `projects` / `events` / `joinSteps` / `faq` / `defaultIntent`。首页与内页共用。
-- `assets/fusion.css`：唯一设计 token 源 + 全站基础样式与响应式骨架。
-- `assets/fusion-enhance.css`：图标尺寸、抽象几何装饰、hover/focus 状态、唯一签名动效与减少动效回退。
-- `assets/inner.css`：内页专用样式（页头、面包屑、列表、详情栅格、侧栏、FAQ、空状态），不重复定义 token。
-- `assets/inner.js`：内页路由与渲染、筛选、FAQ、意向编辑器、移动导航。
-- `assets/fusion.js`：首页导航、项目筛选、快捷加入抽屉、意向编辑器。
-- `assets/fusion-enhance.js`：可选的菜单图标形变增强，离线 / 减少动效 / 未交互时自动退回原生 SVG。
-- `assets/*.svg`：本地视觉素材与图标 sprite；`assets/mark.svg` 是示意自绘标记，**不是授权原始 Logo**。
-- `archive/`：2026 年的三套历史视觉方案（`demo-a/b/c.html`）与对比页，仅作存档。
-- `DESIGN.md`：现行设计约束、组件契约、无障碍要求与复测记录（v1.3）。
-- `FUSION-README.md`：维护手册（如何加数据、改样式、同步 `dist/`）。
-- `UX-REVIEW-IMPECCABLE.md`：2026-11-02 的历史静态审阅，结论已过期，仅作记录。
+## 目录结构
 
-## 数据与范围
+```text
+.
+├── .github/workflows/deploy.yml   # 推送 main 分支自动构建并原子发布至 originex-server
+├── .pages.yml                     # Pages CMS 可视化内容管理配置
+├── web/                           # Astro 5 主工程
+│   ├── public/assets/             # 官方 Logo、CSS 设计系统、SVG 插画
+│   ├── src/
+│   │   ├── components/            # HeroOrbit（动态主视觉）、GeekTerminal、IntentEditor 等
+│   │   ├── content/
+│   │   │   ├── directions/        # 共创方向 Markdown（open-source / creative-lab / ...）
+│   │   │   └── events/            # 活动场景 Markdown（ai-lab / offline-meetup / ...）
+│   │   ├── data/site.ts           # 公告文案、加入步骤与 FAQ
+│   │   ├── layouts/BaseLayout.astro
+│   │   └── pages/                 # 首页、项目、活动、加入、隐私政策、404
+│   └── astro.config.mjs
+├── PLAN.md                        # 官网架构、内容规划、共建机制与文化建设方案
+├── plan-review.html               # 规划方案浏览器审阅版
+└── archive/                       # 历史设计提案归档
+```
 
-全部内容为**示例**：项目方向、活动场景、成员故事、状态文案均为前端演示数据，不代表已启动的项目、真实活动记录或招募信息。页面顶栏、页头与详情区都有 DEMO / 示例说明。
+---
 
-「复制参与意向」只把文字写入本机剪贴板，不提交、不保存、不发送到任何服务器；优先使用异步剪贴板 API，失败时回退 `document.execCommand('copy')`，仍失败则自动选中文本并提示手动复制。没有账号、报名表、后台或表单提交。
+## 本地开发与构建
 
-## 上线前必须替换
+```bash
+cd web
+pnpm install
+pnpm dev      # 本地预览（http://localhost:4321）
+pnpm build    # 构建静态产物至 web/dist/
+```
 
-接入社区真实的项目清单与任务、活动记录与照片、经本人授权的成员故事；验证报名渠道；提供隐私政策、联系入口与正式 Logo；把 DEMO 标识改为真实信息。在此之前的任何页面都不得作为真实招募或成果证明发布。
+---
 
-## 验收状态
+## 内容维护与更新方式
 
-已在 Chrome 156 无头浏览器完成 1440 / 1024 / 768 / 540 / 375 / 320 多档视口的溢出、小字、命中区、焦点、筛选空态、复制成功/失败/回退、not-found、移动菜单与减少动效复测，详见 `DESIGN.md` 第 8 节。**尚未执行**真机触摸、读屏软件、200% 缩放、跨浏览器与复杂渐变逐像素对比度检查。
+### 1. 可视化编辑静态内容（Pages CMS）
+仓库根目录已配置 [.pages.yml](.pages.yml)：
+1. 访问 **[https://app.pagescms.org](https://app.pagescms.org)** 并使用有仓库权限的 GitHub 账号登录；
+2. 选择 `ra1nzzz/originex-web` 仓库，即可在网页端可视化增删改「共创方向」与「活动场景」；
+3. 点击保存会自动提交 Commit 至 `main` 分支（配合 GitHub Actions 自动构建上线）。
+
+### 2. 意向管理与后台（PocketBase）
+- 访问 **https://originex.cn/_/** 登录管理员后台，可查看、检索与导出访客提交的参与意向（`intents` 集合）。
+- 服务端每日 `03:30` 自动执行 SQLite 一致性热备，保留最近 7 天快照。
+
+---
+
+## 自动部署配置
+
+在 GitHub 仓库的 `Settings → Secrets and variables → Actions` 中添加：
+- `DEPLOY_SSH_KEY`：部署服务器 `originex-server` 的 SSH 私钥。
+
+配置完成后，每次推送 `web/**` 变更至 `main` 分支即自动完成构建与零停机切换。

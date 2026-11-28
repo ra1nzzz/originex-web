@@ -1,0 +1,166 @@
+media:
+  input: web/public/assets
+  output: /assets
+
+content:
+  - name: directions
+    label: 共创方向 (Directions)
+    type: collection
+    path: web/src/content/directions
+    view:
+      fields: [title, statusLabel, order]
+    fields:
+      - name: slug
+        label: URL 标识 (slug)
+        type: string
+        required: true
+      - name: title
+        label: 方向标题
+        type: string
+        required: true
+      - name: en
+        label: 英文副标
+        type: string
+        required: true
+      - name: status
+        label: 状态类型
+        type: select
+        options:
+          values:
+            - value: open
+              label: 共建方向 (open)
+            - value: idea
+              label: 探索方向 (idea)
+        required: true
+      - name: statusLabel
+        label: 状态显示文案
+        type: string
+        required: true
+      - name: icon
+        label: 图标 ID
+        type: string
+        default: code-xml
+      - name: graphic
+        label: 装饰图形类
+        type: string
+        default: graphic-layer
+      - name: order
+        label: 排序权重
+        type: number
+        default: 1
+      - name: summary
+        label: 卡片摘要 (20-40字)
+        type: text
+        required: true
+      - name: lead
+        label: 详情页导语
+        type: text
+        required: true
+      - name: intro
+        label: 方向介绍段落
+        type: string
+        list: true
+      - name: tasks
+        label: 可认领小任务
+        type: string
+        list: true
+      - name: steps
+        label: 参与路径步骤
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: 步骤标题
+            type: string
+          - name: body
+            label: 步骤说明
+            type: text
+      - name: audience
+        label: 适合人群
+        type: string
+        list: true
+      - name: intent
+        label: 默认参与意向文案
+        type: text
+      - name: related
+        label: 相关方向 slug
+        type: string
+        list: true
+
+  - name: events
+    label: 活动场景 (Events)
+    type: collection
+    path: web/src/content/events
+    view:
+      fields: [title, type, order]
+    fields:
+      - name: slug
+        label: URL 标识 (slug)
+        type: string
+        required: true
+      - name: title
+        label: 活动标题
+        type: string
+        required: true
+      - name: en
+        label: 英文副标
+        type: string
+        required: true
+      - name: type
+        label: 活动类型
+        type: string
+        required: true
+      - name: icon
+        label: 图标 ID
+        type: string
+        default: sparkles
+      - name: image
+        label: 封面图文件名 (位于 /assets/)
+        type: string
+        required: true
+      - name: alt
+        label: 封面图无障碍描述
+        type: string
+        required: true
+      - name: order
+        label: 排序权重
+        type: number
+        default: 1
+      - name: summary
+        label: 卡片摘要 (20-40字)
+        type: text
+        required: true
+      - name: lead
+        label: 详情页导语
+        type: text
+        required: true
+      - name: intro
+        label: 场景介绍段落
+        type: string
+        list: true
+      - name: formats
+        label: 常见形式
+        type: string
+        list: true
+      - name: prepare
+        label: 参与准备
+        type: string
+        list: true
+      - name: steps
+        label: 下一步
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: 步骤标题
+            type: string
+          - name: body
+            label: 步骤说明
+            type: text
+      - name: intent
+        label: 默认活动意向文案
+        type: text
+      - name: related
+        label: 相关场景 slug
+        type: string
+        list: true
