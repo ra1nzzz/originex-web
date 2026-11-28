@@ -4,45 +4,78 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { siteMeta } from '../../data/site';
 
 const events = (await getCollection('events')).sort((a, b) => a.data.order - b.data.order);
+const recaps = (await getCollection('eventRecaps')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="活动 · 启元 ORIGINEX" description="启元 ORIGINEX 活动场景：AI 创作实验、线下主题活动与开放主题交流。" hasInnerCss={true}>
+<BaseLayout title="活动 · 启元 ORIGINEX" description="启元 ORIGINEX 往期活动回顾文章与常设活动场景。" hasInnerCss={true}>
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumb" aria-label="面包屑">
         <a href="/">首页</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">活动</span>
       </nav>
-      <h1>活动与交流场景</h1>
-      <p class="lead">在交流、共创与实践中激发灵感，让每次相遇都留下值得分享的成果。</p>
+      <h1>活动与往期回顾</h1>
+      <p class="lead">在交流、共创与实践中激发灵感，让每次相遇都留下值得分享与复用的文章沉淀。</p>
       <div class="page-meta">
-        <span class="meta-chip" lang="en">EVENTS · {events.length}</span>
+        <span class="meta-chip" lang="en">RECAPS · {recaps.length}</span>
+        <span class="meta-chip" lang="en">FORMATS · {events.length}</span>
         <span class="meta-chip">{siteMeta.notice}</span>
       </div>
     </div>
   </section>
 
   <div class="container inner-main">
-    <div class="list-grid cols-3">
-      {events.map(({ data }) => (
-        <article class="event-list-card">
-          <div class="cover">
-            <img loading="lazy" src={`/assets/${data.image}`} alt={data.alt}>
-          </div>
-          <div class="body">
-            <div class="event-meta">
-              <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href={`#${data.icon}`}></use></svg> {data.type}</span>
-              <span lang="en">{data.en}</span>
+    <section class="block" aria-labelledby="recaps-heading">
+      <h2 id="recaps-heading" style="margin-bottom:8px">往期活动回顾</h2>
+      <p style="margin:0 0 22px;color:var(--text-secondary)">已举办的线下活动、共创营与分享会的图文复盘文章归档。</p>
+      <div class="list-grid cols-3">
+        {recaps.map(({ data }) => (
+          <article class="event-list-card">
+            <div class="cover">
+              <img loading="lazy" src={`/assets/${data.cover}`} alt={data.alt}>
             </div>
-            <h2 id={`ev-list-${data.slug}`}>{data.title}</h2>
-            <p>{data.summary}</p>
-            <div class="dir-card-foot">
-              <a class="dir-go" href={`/events/${data.slug}/`} aria-describedby={`ev-list-${data.slug}`}>
-                查看场景说明 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg>
-              </a>
+            <div class="body">
+              <div class="event-meta">
+                <span>{data.eventType}</span>
+                <span>{data.date}</span>
+              </div>
+              <h3 id={`recap-${data.slug}`} style="font-size:20px;margin:12px 0 10px">{data.title}</h3>
+              <p>{data.summary}</p>
+              <div class="dir-card-foot">
+                <a class="dir-go" href={`/events/recaps/${data.slug}/`} aria-describedby={`recap-${data.slug}`}>
+                  阅读回顾文章 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg>
+                </a>
+              </div>
             </div>
-          </div>
-        </article>
-      ))}
-    </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="page-section" aria-labelledby="formats-heading">
+      <h2 id="formats-heading">常设活动类型</h2>
+      <p class="section-lead">启元社区长期开展的三类活动组织形式，欢迎根据兴趣提交参与意向。</p>
+      <div class="list-grid cols-3">
+        {events.map(({ data }) => (
+          <article class="event-list-card">
+            <div class="cover">
+              <img loading="lazy" src={`/assets/${data.image}`} alt={data.alt}>
+            </div>
+            <div class="body">
+              <div class="event-meta">
+                <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href={`#${data.icon}`}></use></svg> {data.type}</span>
+                <span lang="en">{data.en}</span>
+              </div>
+              <h3 id={`ev-list-${data.slug}`} style="font-size:20px;margin:12px 0 10px">{data.title}</h3>
+              <p>{data.summary}</p>
+              <div class="dir-card-foot">
+                <a class="dir-go" href={`/events/${data.slug}/`} aria-describedby={`ev-list-${data.slug}`}>
+                  查看类型说明 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   </div>
 </BaseLayout>

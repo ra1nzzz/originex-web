@@ -1,0 +1,86 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const recaps = (await getCollection('eventRecaps')).sort((a, b) => a.data.order - b.data.order);
+  return recaps.map((entry, idx) => ({
+    params: { slug: entry.data.slug },
+    props: {
+      entry,
+      prev: idx > 0 ? recaps[idx - 1].data : null,
+      next: idx < recaps.length - 1 ? recaps[idx + 1].data : null,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const r = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={`${r.title} · 往期活动回顾 · 启元 ORIGINEX`} description={r.summary} hasInnerCss={true}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span class="sep" aria-hidden="true">/</span>
+        <a href="/events/">活动</a><span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">{r.title}</span>
+      </nav>
+      <h1>{r.title}</h1>
+      <p class="lead">{r.summary}</p>
+      <div class="page-meta">
+        <span class="meta-chip">{r.eventType}</span>
+        <span class="meta-chip">{r.date}</span>
+        <span class="meta-chip">{r.location}</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container inner-main">
+    <div class="detail-layout">
+      <div>
+        <div class="recap-cover">
+          <img src={`/assets/${r.cover}`} alt={r.alt} />
+        </div>
+
+        <article class="block recap-prose">
+          <Content />
+        </article>
+
+        <nav class="detail-nav" aria-label="回顾文章翻页">
+          {prev ? <a href={`/events/recaps/${prev.slug}/`}>← 上一篇：{prev.title}</a> : <span></span>}
+          {next ? <a href={`/events/recaps/${next.slug}/`}>下一篇：{next.title} →</a> : <span></span>}
+        </nav>
+      </div>
+
+      <aside>
+        {r.highlights.length > 0 && (
+          <div class="side-card">
+            <h2>本期亮点与沉淀</h2>
+            <ul class="task-list" style="margin-top:8px">
+              {r.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+          </div>
+        )}
+        <div class="side-card">
+          <h2>参与下一次活动</h2>
+          <p>想报名下一场共创活动、或自荐成为主题分享嘉宾，欢迎提交你的参与意向。</p>
+          <a class="btn btn-primary" href="/join/">提交活动意向 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .recap-cover{margin-bottom:28px;border-radius:var(--radius-card,14px);overflow:hidden;border:1px solid var(--line,#d8e5f5);background:var(--surface,#f6f9fe)}
+  .recap-cover img{width:100%;max-height:380px;object-fit:cover;display:block}
+  .recap-prose :global(h2){font-size:22px;line-height:1.4;margin:28px 0 12px;color:var(--ink,#0a2b5e)}
+  .recap-prose :global(h2:first-child){margin-top:0}
+  .recap-prose :global(p){font-size:16px;line-height:1.85;color:var(--text-secondary,#486482);margin:0 0 14px}
+  .recap-prose :global(ul),.recap-prose :global(ol){margin:0 0 16px;padding-left:22px;color:var(--text-secondary,#486482);line-height:1.8}
+  .recap-prose :global(li){margin-bottom:6px}
+  .recap-prose :global(blockquote){margin:18px 0;padding:14px 18px;border-left:4px solid var(--brand,#0967ee);background:var(--surface,#f6f9fe);border-radius:0 10px 10px 0;color:var(--ink,#0a2b5e);font-size:15.5px;line-height:1.75}
+  .recap-prose :global(img){max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line,#d8e5f5);margin:16px 0;display:block}
+</style>

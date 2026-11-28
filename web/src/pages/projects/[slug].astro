@@ -20,6 +20,9 @@ const { entry, allDirections, prev, next } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 const relatedItems = allDirections.filter((x) => d.related.includes(x.data.slug));
+const showcaseProjects = (await getCollection('showcase'))
+  .filter((x) => x.data.direction === d.slug)
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout title={`${d.title} · 项目 · 启元 ORIGINEX`} description={d.lead} hasInnerCss={true}>
@@ -46,6 +49,25 @@ const relatedItems = allDirections.filter((x) => d.related.includes(x.data.slug)
           <h2>这个方向做什么</h2>
           {d.intro.map((p) => <p>{p}</p>)}
           <Content />
+        </section>
+
+        <section class="block">
+          <h2>该方向下的项目展示</h2>
+          {showcaseProjects.length > 0 ? (
+            <div class="related-grid">
+              {showcaseProjects.map(({ data }) => (
+                <a class="related-card" href={`/projects/showcase/${data.slug}/`}>
+                  <div><strong>{data.title}</strong><small>{data.statusLabel} · {data.summary}</small></div>
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div class="side-card" style="border-style:dashed;background:var(--surface)">
+              <p style="margin:0 0 10px">「{d.title}」方向的项目展示位已预留，欢迎社区成员发布首个共创项目。</p>
+              <a class="dir-go" href="/join/">申请发布项目 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg></a>
+            </div>
+          )}
         </section>
 
         <section class="block">

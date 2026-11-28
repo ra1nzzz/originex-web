@@ -1,0 +1,90 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import IntentEditor from '../../../components/IntentEditor.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('showcase')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((entry, idx) => ({
+    params: { slug: entry.data.slug },
+    props: {
+      entry,
+      prev: idx > 0 ? projects[idx - 1].data : null,
+      next: idx < projects.length - 1 ? projects[idx + 1].data : null,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const p = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={`${p.title} · 开源项目展示 · 启元 ORIGINEX`} description={p.summary} hasInnerCss={true}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span class="sep" aria-hidden="true">/</span>
+        <a href="/projects/">项目</a><span class="sep" aria-hidden="true">/</span>
+        <a href={`/projects/${p.direction}/`}>{p.direction}</a><span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">{p.title}</span>
+      </nav>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.summary}</p>
+      <div class="page-meta">
+        <span class="meta-chip">{p.statusLabel}</span>
+        <span class="meta-chip">维护者：{p.maintainer}</span>
+        {p.tags.map((t) => <span class="meta-chip">{t}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <div class="container inner-main">
+    <div class="detail-layout">
+      <div>
+        <article class="block showcase-prose">
+          <Content />
+        </article>
+
+        <nav class="detail-nav" aria-label="项目展示翻页">
+          {prev ? <a href={`/projects/showcase/${prev.slug}/`}>← 上一个项目：{prev.title}</a> : <span></span>}
+          {next ? <a href={`/projects/showcase/${next.slug}/`}>下一个项目：{next.title} →</a> : <span></span>}
+        </nav>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>项目链接与信息</h2>
+          <dl>
+            <div><dt>当前状态</dt><dd>{p.statusLabel}</dd></div>
+            <div><dt>维护团队</dt><dd>{p.maintainer}</dd></div>
+          </dl>
+          {p.repoUrl && (
+            <a class="btn btn-primary" href={p.repoUrl} target="_blank" rel="noopener" style="margin-top:14px">
+              访问开源仓库 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg>
+            </a>
+          )}
+          {p.demoUrl && (
+            <a class="btn btn-outline" href={p.demoUrl} target="_blank" rel="noopener" style="margin-top:10px">
+              在线体验地址
+            </a>
+          )}
+        </div>
+        <div class="side-card">
+          <h2>认领本项目任务</h2>
+          <IntentEditor defaultText={`你好，我想参与「${p.title}」项目的共建，希望能认领一个小任务。`} targetSlug={`showcase-${p.slug}`} targetTitle={p.title} compact={true} />
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .showcase-prose :global(h2){font-size:22px;line-height:1.4;margin:28px 0 12px;color:var(--ink,#0a2b5e)}
+  .showcase-prose :global(h2:first-child){margin-top:0}
+  .showcase-prose :global(p){font-size:16px;line-height:1.85;color:var(--text-secondary,#486482);margin:0 0 14px}
+  .showcase-prose :global(ul),.showcase-prose :global(ol){margin:0 0 16px;padding-left:22px;color:var(--text-secondary,#486482);line-height:1.8}
+  .showcase-prose :global(li){margin-bottom:6px}
+  .showcase-prose :global(blockquote){margin:18px 0;padding:14px 18px;border-left:4px solid var(--brand,#0967ee);background:var(--surface,#f6f9fe);border-radius:0 10px 10px 0;color:var(--ink,#0a2b5e)}
+  .showcase-prose :global(img){max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line,#d8e5f5);margin:16px 0;display:block}
+</style>

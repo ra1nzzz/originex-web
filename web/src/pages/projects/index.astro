@@ -4,18 +4,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { siteMeta } from '../../data/site';
 
 const directions = (await getCollection('directions')).sort((a, b) => a.data.order - b.data.order);
+const showcase = (await getCollection('showcase')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="项目 · 启元 ORIGINEX" description="启元 ORIGINEX 共创方向说明：开源项目、共创实验、产品实践与社区工具。" hasInnerCss={true}>
+<BaseLayout title="项目 · 启元 ORIGINEX" description="启元 ORIGINEX 共创方向与已发布开源项目展示。" hasInnerCss={true}>
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumb" aria-label="面包屑">
         <a href="/">首页</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">项目</span>
       </nav>
-      <h1>项目共创方向</h1>
+      <h1>项目共创与开源展示</h1>
       <p class="lead">以真实问题和可复用成果为载体，把想法拆成可以认领的小任务。</p>
       <div class="page-meta">
         <span class="meta-chip" lang="en">DIRECTIONS · {directions.length}</span>
+        <span class="meta-chip" lang="en">SHOWCASE · {showcase.length}</span>
         <span class="meta-chip">{siteMeta.notice}</span>
       </div>
     </div>
@@ -51,13 +53,49 @@ const directions = (await getCollection('directions')).sort((a, b) => a.data.ord
       ))}
     </div>
     <p class="filter-empty" id="filter-empty" hidden>当前筛选下暂时没有方向。<button type="button" id="reset-filter">显示全部方向</button></p>
+
+    <section class="page-section" aria-labelledby="showcase-heading">
+      <h2 id="showcase-heading">已发布开源与共创项目</h2>
+      <p class="section-lead">社区成员正在共建或已发布的公开项目展示位，点击可查看项目详情、仓库链接与可认领任务。</p>
+      <div class="list-grid">
+        {showcase.map(({ data }) => (
+          <article class="dir-card">
+            <div class="dir-card-top">
+              <span class="status">{data.statusLabel}</span>
+              <span style="font-size:12px;color:var(--text-secondary)">{data.maintainer}</span>
+            </div>
+            <h2><a href={`/projects/showcase/${data.slug}/`}>{data.title}</a></h2>
+            <p>{data.summary}</p>
+            <div class="dir-card-foot">
+              <span class="en">{data.tags.slice(0, 3).join(' · ')}</span>
+              <a class="dir-go" href={`/projects/showcase/${data.slug}/`} tabindex="-1" aria-hidden="true">
+                项目展示页 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg>
+              </a>
+            </div>
+          </article>
+        ))}
+        <article class="dir-card" style="border-style:dashed;background:var(--surface)">
+          <div class="dir-card-top">
+            <span class="status idea">展示位预留</span>
+          </div>
+          <h2><a href="/join/">提交你的开源 / 共创项目</a></h2>
+          <p>如果你有正在推进的 AI 开源工具、原型实验或社区基础设施，欢迎通过加入页面或 GitHub PR 入驻项目展示区。</p>
+          <div class="dir-card-foot">
+            <span class="en" lang="en">OPEN SLOT</span>
+            <a class="dir-go" href="/join/" tabindex="-1" aria-hidden="true">
+              申请发布项目 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
   </div>
 
   <script is:inline>
     (() => {
       const buttons = document.querySelectorAll('.filter-row .filter');
       const allBtn = document.getElementById('filter-all');
-      const cards = document.querySelectorAll('.dir-card');
+      const cards = document.querySelectorAll('.list-grid .dir-card[data-status]');
       const countEl = document.getElementById('project-count');
       const emptyEl = document.getElementById('filter-empty');
       const resetBtn = document.getElementById('reset-filter');

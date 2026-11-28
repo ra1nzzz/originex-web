@@ -60,9 +60,42 @@ const stories = defineCollection({
     quote: z.string(),
     avatar: z.string().default('fusion-avatar-1.svg'),
     cover: z.string().optional(),
-    date: z.string().optional(),
+    date: z.union([z.string(), z.date()]).transform((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v)).optional(),
     order: z.number().default(0),
   }),
 });
 
-export const collections = { directions, events, stories };
+const eventRecaps = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/event-recaps' }),
+  schema: z.object({
+    slug: z.string(),
+    title: z.string(),
+    date: z.union([z.string(), z.date()]).transform((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v)),
+    location: z.string().default('线上 / 社区空间'),
+    eventType: z.string().default('线下主题活动'),
+    cover: z.string().default('fusion-event-talk.svg'),
+    alt: z.string().default('往期活动现场回顾配图'),
+    summary: z.string(),
+    highlights: z.array(z.string()).default([]),
+    order: z.number().default(0),
+  }),
+});
+
+const showcase = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/showcase' }),
+  schema: z.object({
+    slug: z.string(),
+    title: z.string(),
+    direction: z.enum(['open-source', 'creative-lab', 'product-build', 'community-tools']).default('open-source'),
+    status: z.enum(['active', 'incubating', 'archived']).default('active'),
+    statusLabel: z.string().default('共建中'),
+    repoUrl: z.string().optional(),
+    demoUrl: z.string().optional(),
+    maintainer: z.string().default('启元社区'),
+    tags: z.array(z.string()).default([]),
+    summary: z.string(),
+    order: z.number().default(0),
+  }),
+});
+
+export const collections = { directions, events, stories, eventRecaps, showcase };

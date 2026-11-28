@@ -213,3 +213,125 @@ content:
       - name: body
         label: 访谈正文 (支持 Markdown 图文排版)
         type: rich-text
+
+  - name: eventRecaps
+    label: 往期活动回顾文章 (Event Recaps)
+    type: collection
+    path: web/src/content/event-recaps
+    view:
+      fields: [title, date, location, order]
+    fields:
+      - name: slug
+        label: URL 标识 (slug)
+        type: string
+        required: true
+      - name: title
+        label: 回顾文章标题
+        type: string
+        required: true
+      - name: date
+        label: 活动日期 (YYYY-MM-DD)
+        type: string
+        required: true
+      - name: location
+        label: 活动地点 / 形式
+        type: string
+        default: 线上 / 社区空间
+      - name: eventType
+        label: 所属活动类型
+        type: string
+        default: 往期活动回顾
+      - name: cover
+        label: 封面图文件名 (位于 /assets/)
+        type: string
+        default: fusion-event-talk.svg
+      - name: alt
+        label: 封面图无障碍描述
+        type: string
+        default: 往期活动现场回顾配图
+      - name: summary
+        label: 文章摘要
+        type: text
+        required: true
+      - name: highlights
+        label: 核心亮点 / 结论要点
+        type: string
+        list: true
+      - name: order
+        label: 排序权重
+        type: number
+        default: 1
+      - name: body
+        label: 活动回顾正文 (支持 Markdown 图文排版)
+        type: rich-text
+
+  - name: showcase
+    label: 开源与共创项目展示 (Showcase)
+    type: collection
+    path: web/src/content/showcase
+    view:
+      fields: [title, direction, statusLabel, order]
+    fields:
+      - name: slug
+        label: URL 标识 (slug)
+        type: string
+        required: true
+      - name: title
+        label: 项目名称
+        type: string
+        required: true
+      - name: direction
+        label: 所属共创方向
+        type: select
+        options:
+          values:
+            - value: open-source
+              label: 开源项目
+            - value: creative-lab
+              label: 共创实验
+            - value: product-build
+              label: 产品实践
+            - value: community-tools
+              label: 社区工具
+        required: true
+      - name: status
+        label: 项目状态
+        type: select
+        options:
+          values:
+            - value: active
+              label: 共建中 (active)
+            - value: incubating
+              label: 孵化中 (incubating)
+            - value: archived
+              label: 已归档 (archived)
+        default: active
+      - name: statusLabel
+        label: 状态标签文案
+        type: string
+        default: 共建中
+      - name: repoUrl
+        label: 代码 / 文档仓库链接
+        type: string
+      - name: demoUrl
+        label: 在线演示链接
+        type: string
+      - name: maintainer
+        label: 项目发起人 / 维护者
+        type: string
+        default: 启元社区
+      - name: tags
+        label: 技术 / 领域标签
+        type: string
+        list: true
+      - name: summary
+        label: 项目一句话介绍
+        type: text
+        required: true
+      - name: order
+        label: 排序权重
+        type: number
+        default: 1
+      - name: body
+        label: 项目展示正文 (支持 Markdown 图文排版)
+        type: rich-text
